@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amazônia IA | Monitoramento do Desmatamento</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <div class="logo">
+            🌳 Amazônia IA
+        </div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#funcionamento">Como funciona</a>
+        </nav>
+
+    </header>
+
+
+    <!-- PÁGINA INICIAL -->
+    <main>
+
+        <section id="inicio" class="hero">
+
+            <div class="hero-texto">
+
+                <span class="tag">
+                    🛰️ Tecnologia para a preservação ambiental
+                </span>
+
+                <h1>
+                    Amazônia <span>IA</span>
+                </h1>
+
+                <h2>
+                    Sistema Inteligente de Monitoramento do Desmatamento
+                </h2>
+
+                <p>
+                    Uma plataforma desenvolvida para auxiliar no monitoramento
+                    da vegetação amazônica utilizando imagens de satélite,
+                    processamento de imagens e Inteligência Artificial.
+                </p>
+
+                <a href="#sobre" class="botao">
+                    Conhecer o projeto →
+                </a>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <div class="icone-arvore">
+                    🌳
+                </div>
+
+                <h3>
+                    Monitoramento ambiental
+                </h3>
+
+                <p>
+                    Análise de imagens de diferentes períodos para identificar
+                    alterações na cobertura vegetal.
+                </p>
+
+                <div class="mini-dados">
+
+                    <div>
+                        <strong>🛰️</strong>
+                        <span>Satélite</span>
+                    </div>
+
+                    <div>
+                        <strong>🌿</strong>
+                        <span>Vegetação</span>
+                    </div>
+
+                    <div>
+                        <strong>📊</strong>
+                        <span>NDVI</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE O PROJETO -->
+        <section id="sobre" class="secao">
+
+            <div class="titulo-secao">
+
+                <span>🌱 SOBRE O PROJETO</span>
+
+                <h2>
+                    Para que serve o Amazônia IA?
+                </h2>
+
+            </div>
+
+            <div class="sobre-conteudo">
+
+                <div class="texto">
+
+                    <p>
+                        O <strong>Amazônia IA</strong> é um sistema de
+                        monitoramento ambiental desenvolvido para auxiliar
+                        na identificação de possíveis alterações na vegetação.
+                    </p>
+
+                    <p>
+                        O sistema utiliza imagens de satélite Sentinel-2
+                        para analisar a cobertura vegetal de uma determinada
+                        área em diferentes períodos.
+                    </p>
+
+                    <p>
+                        A partir dessas imagens, é calculado o
+                        <strong>NDVI — Índice de Vegetação por Diferença
+                        Normalizada</strong>, permitindo analisar a condição
+                        da vegetação e comparar sua evolução ao longo do tempo.
+                    </p>
+
+                </div>
+
+
+                <div class="objetivos">
+
+                    <div class="objetivo">
+                        <span>🌳</span>
+                        <div>
+                            <h3>Monitorar vegetação</h3>
+                            <p>
+                                Acompanhar as condições da cobertura vegetal.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="objetivo">
+                        <span>🔄</span>
+                        <div>
+                            <h3>Comparar períodos</h3>
+                            <p>
+                                Analisar imagens antigas e atuais.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="objetivo">
+                        <span>🚨</span>
+                        <div>
+                            <h3>Identificar alterações</h3>
+                            <p>
+                                Encontrar possíveis reduções na vegetação.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMO FUNCIONA -->
+        <section id="funcionamento" class="secao funcionamento">
+
+            <div class="titulo-secao">
+
+                <span>⚙️ COMO FUNCIONA</span>
+
+                <h2>
+                    Do satélite ao resultado
+                </h2>
+
+                <p>
+                    O sistema realiza uma sequência de etapas para analisar
+                    as mudanças na vegetação.
+                </p>
+
+            </div>
+
+
+            <div class="etapas">
+
+                <div class="etapa">
+                    <div class="numero">01</div>
+                    <div class="emoji">🛰️</div>
+
+                    <h3>
+                        Imagens de satélite
+                    </h3>
+
+                    <p>
+                        São utilizadas imagens Sentinel-2 de diferentes datas.
+                    </p>
+                </div>
+
+
+                <div class="linha"></div>
+
+
+                <div class="etapa">
+                    <div class="numero">02</div>
+                    <div class="emoji">🌿</div>
+
+                    <h3>
+                        Cálculo do NDVI
+                    </h3>
+
+                    <p>
+                        O sistema calcula o índice de vegetação utilizando
+                        as bandas B04 e B08.
+                    </p>
+                </div>
+
+
+                <div class="linha"></div>
+
+
+                <div class="etapa">
+                    <div class="numero">03</div>
+                    <div class="emoji">🔄</div>
+
+                    <h3>
+                        Comparação
+                    </h3>
+
+                    <p>
+                        As imagens de diferentes períodos são comparadas.
+                    </p>
+                </div>
+
+
+                <div class="linha"></div>
+
+
+                <div class="etapa">
+                    <div class="numero">04</div>
+                    <div class="emoji">📊</div>
+
+                    <h3>
+                        Resultado
+                    </h3>
+
+                    <p>
+                        O sistema apresenta mapas e indicadores da alteração.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NDVI -->
+        <section class="secao ndvi">
+
+            <div class="titulo-secao">
+
+                <span>🌿 ÍNDICE DE VEGETAÇÃO</span>
+
+                <h2>
+                    Como interpretar o NDVI?
+                </h2>
+
+            </div>
+
+
+            <div class="ndvi-cards">
+
+                <div class="ndvi-card vermelho">
+
+                    <div class="ndvi-icone">
+                        🔴
+                    </div>
+
+                    <h3>
+                        Próximo de -1
+                    </h3>
+
+                    <p>
+                        Água e áreas sem vegetação.
+                    </p>
+
+                </div>
+
+
+                <div class="ndvi-card amarelo">
+
+                    <div class="ndvi-icone">
+                        🟡
+                    </div>
+
+                    <h3>
+                        Próximo de 0
+                    </h3>
+
+                    <p>
+                        Solo exposto ou pouca vegetação.
+                    </p>
+
+                </div>
+
+
+                <div class="ndvi-card verde">
+
+                    <div class="ndvi-icone">
+                        🟢
+                    </div>
+
+                    <h3>
+                        Próximo de 1
+                    </h3>
+
+                    <p>
+                        Vegetação densa e saudável.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AUTORIA -->
+        <section class="autoria">
+
+            <div class="autoria-icone">
+                👩‍💻
+            </div>
+
+            <p>
+                Projeto desenvolvido por
+            </p>
+
+            <h2>
+                Clara de Aquino Rodrigues
+            </h2>
+
+            <span>
+                Engenharia da Computação
+            </span>
+
+            <p class="frase">
+                Inteligência Artificial aplicada ao monitoramento
+                e à preservação ambiental.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    
+    <footer>
+
+        <strong>🌳 Amazônia IA</strong>
+
+        <span>
+            Sistema Inteligente de Monitoramento do Desmatamento
+        </span>
+
+        <small>
+            © 2026 — Clara de Aquino Rodrigues
+        </small>
+
+    </footer>
+
+</body>
+</html>

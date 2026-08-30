@@ -1,0 +1,1886 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amazônia IA | Monitoramento Inteligente do Desmatamento</title>
+
+    <meta
+        name="description"
+        content="Sistema inteligente para comparar imagens de diferentes períodos e identificar mudanças ambientais."
+    >
+
+    <!-- GOOGLE FONTS -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =================================================
+         ACESSIBILIDADE
+    ================================================= -->
+
+    <a
+        class="pular-para-conteudo"
+        href="#inicio"
+    >
+        Pular para o conteúdo
+    </a>
+
+
+    <!-- =================================================
+         CABEÇALHO
+    ================================================= -->
+
+    <header class="cabecalho">
+
+        <a
+            href="#inicio"
+            class="logo"
+            aria-label="Amazônia IA - início"
+        >
+
+            <span class="logo-marca">
+
+                <img
+                    src="{{ url_for('static', filename='logo-amazonia-ia.png') }}"
+                    alt="Amazônia IA"
+                    class="logo-imagem"
+                >
+
+            </span>
+
+        </a>
+
+
+        <nav aria-label="Navegação principal">
+
+            <a href="#sobre">Sobre</a>
+
+            <a href="#como-funciona">Como funciona</a>
+
+            <a href="#nova-analise">Nova análise</a>
+
+            <a href="#monitoramento">Monitoramento</a>
+
+            <a href="#impacto-humano">Impactos</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =================================================
+         CONTEÚDO PRINCIPAL
+    ================================================= -->
+
+    <main id="conteudo-principal">
+
+
+        <!-- =================================================
+             HERO
+        ================================================= -->
+
+        <section
+            id="inicio"
+            class="hero"
+        >
+
+            <div
+                class="hero-scan"
+                aria-hidden="true"
+            ></div>
+
+
+            <div class="hero-conteudo">
+
+                <p class="eyebrow">
+
+                    <span class="eyebrow-coord">
+                        03°08'S 60°01'W
+                    </span>
+
+                    <span class="eyebrow-separador">
+                        ·
+                    </span>
+
+                    Leitura orbital em análise
+
+                </p>
+
+
+                <h1>
+
+                    Amazônia
+
+                    <span
+                        class="ponto-ndvi"
+                        aria-hidden="true"
+                    ></span>
+
+                    IA
+
+                </h1>
+
+
+                <h2>
+                    Monitoramento inteligente do desmatamento por imagens
+                </h2>
+
+
+                <p class="descricao">
+
+                    Compare imagens de diferentes períodos para identificar
+                    mudanças visuais na vegetação e no ambiente.
+
+                </p>
+
+
+                <a
+                    href="#nova-analise"
+                    class="botao"
+                >
+
+                    Iniciar nova análise
+
+                    <span aria-hidden="true">
+                        ↓
+                    </span>
+
+                </a>
+
+
+                <div
+                    class="legenda-ndvi"
+                    role="img"
+                    aria-label="Escala visual de vegetação"
+                >
+
+                    <span class="legenda-rotulo">
+                        Vegetação
+                    </span>
+
+                    <span class="legenda-barra"></span>
+
+                    <span class="legenda-extremos">
+
+                        <span>menor</span>
+
+                        <span>maior</span>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SOBRE
+        ================================================= -->
+
+        <section
+            id="sobre"
+            class="secao secao-clara"
+        >
+
+            <p class="eyebrow eyebrow-clara">
+                Sobre o projeto
+            </p>
+
+
+            <h2 class="titulo-secao">
+                Monitoramento ambiental com Inteligência Artificial
+            </h2>
+
+
+            <div class="grade-sobre">
+
+                <p>
+                    O Amazônia IA é um projeto acadêmico desenvolvido para
+                    auxiliar no monitoramento ambiental através da comparação
+                    automática de imagens de diferentes períodos.
+                </p>
+
+
+                <p>
+                    O sistema identifica diferenças visuais entre imagens,
+                    analisando alterações nos valores dos pixels e destacando
+                    regiões que apresentaram mudanças significativas.
+                </p>
+
+
+                <p>
+                    O objetivo é oferecer uma ferramenta visual e acessível
+                    para acompanhar possíveis alterações na cobertura vegetal,
+                    no solo e em outras características observáveis.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             COMO FUNCIONA
+        ================================================= -->
+
+        <section
+            id="como-funciona"
+            class="secao secao-escura"
+        >
+
+            <p class="eyebrow">
+                Pipeline de análise
+            </p>
+
+
+            <h2 class="titulo-secao titulo-claro">
+                Como o sistema funciona
+            </h2>
+
+
+            <ol class="etapas">
+
+                <li class="etapa">
+
+                    <span class="numero">
+                        01
+                    </span>
+
+                    <h3>
+                        Imagens
+                    </h3>
+
+                    <p>
+                        O usuário seleciona uma imagem anterior e uma imagem
+                        recente da área que deseja comparar.
+                    </p>
+
+                </li>
+
+
+                <li class="etapa">
+
+                    <span class="numero">
+                        02
+                    </span>
+
+                    <h3>
+                        Processamento
+                    </h3>
+
+                    <p>
+                        As imagens são convertidas e preparadas para permitir
+                        uma comparação visual padronizada.
+                    </p>
+
+                </li>
+
+
+                <li class="etapa">
+
+                    <span class="numero">
+                        03
+                    </span>
+
+                    <h3>
+                        Comparação
+                    </h3>
+
+                    <p>
+                        O sistema calcula a diferença entre os pixels das duas
+                        imagens para identificar regiões visualmente alteradas.
+                    </p>
+
+                </li>
+
+
+                <li class="etapa">
+
+                    <span class="numero">
+                        04
+                    </span>
+
+                    <h3>
+                        Interpretação
+                    </h3>
+
+                    <p>
+                        O sistema gera indicadores, mapas e explicações para
+                        ajudar o usuário a compreender as mudanças encontradas.
+                    </p>
+
+                </li>
+
+            </ol>
+
+        </section>
+
+
+        <!-- =================================================
+             NOVA ANÁLISE
+        ================================================= -->
+
+        <section
+            id="nova-analise"
+            class="secao secao-clara"
+        >
+
+            <p class="eyebrow eyebrow-clara">
+                Nova análise
+            </p>
+
+
+            <h2 class="titulo-secao">
+                Compare duas imagens
+            </h2>
+
+
+            <p class="texto-introducao">
+
+                Selecione uma imagem anterior e uma imagem recente para que
+                o Amazônia IA faça uma comparação automática.
+
+            </p>
+
+
+            <!-- COPERNICUS -->
+
+            <div class="copernicus-box">
+
+                <div class="copernicus-icon">
+                    🛰️
+                </div>
+
+
+                <div class="copernicus-conteudo">
+
+                    <p class="copernicus-titulo">
+                        Ainda não possui imagens?
+                    </p>
+
+
+                    <p class="copernicus-texto">
+
+                        Você pode utilizar imagens de satélite para acompanhar
+                        uma mesma área em períodos diferentes. O Copernicus
+                        Browser permite visualizar e baixar dados disponíveis
+                        para análise ambiental.
+
+                    </p>
+
+
+                    <a
+                        href="https://browser.dataspace.copernicus.eu/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="botao-copernicus"
+                    >
+
+                        Abrir Copernicus Browser
+
+                        <span aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <form
+                id="form-analise"
+                class="form-analise"
+                enctype="multipart/form-data"
+            >
+
+                <div class="area-upload">
+
+
+                    <!-- IMAGEM ANTERIOR -->
+
+                    <article class="upload-card">
+
+                        <div class="upload-cabecalho">
+
+                            <span class="upload-numero">
+                                01
+                            </span>
+
+
+                            <div>
+
+                                <h3>
+                                    Imagem anterior
+                                </h3>
+
+                                <p>
+                                    Período mais antigo
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <label
+                            for="imagem-antiga"
+                            class="upload-area"
+                        >
+
+                            <span class="upload-icone">
+                                🛰️
+                            </span>
+
+                            <strong>
+                                Selecionar imagem
+                            </strong>
+
+                            <span>
+                                PNG, JPG ou TIFF
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="file"
+                            id="imagem-antiga"
+                            name="imagem_antiga"
+                            class="input-arquivo"
+                            accept=".png,.jpg,.jpeg,.tif,.tiff,image/png,image/jpeg,image/tiff"
+                        >
+
+
+                        <div
+                            id="preview-antiga"
+                            class="preview-container"
+                            hidden
+                        >
+
+                            <img
+                                id="preview-antiga-img"
+                                src=""
+                                alt="Pré-visualização da imagem anterior"
+                            >
+
+                            <p id="nome-antiga"></p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- IMAGEM RECENTE -->
+
+                    <article class="upload-card">
+
+                        <div class="upload-cabecalho">
+
+                            <span class="upload-numero">
+                                02
+                            </span>
+
+
+                            <div>
+
+                                <h3>
+                                    Imagem recente
+                                </h3>
+
+                                <p>
+                                    Período mais atual
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <label
+                            for="imagem-nova"
+                            class="upload-area"
+                        >
+
+                            <span class="upload-icone">
+                                🌳
+                            </span>
+
+                            <strong>
+                                Selecionar imagem
+                            </strong>
+
+                            <span>
+                                PNG, JPG ou TIFF
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="file"
+                            id="imagem-nova"
+                            name="imagem_nova"
+                            class="input-arquivo"
+                            accept=".png,.jpg,.jpeg,.tif,.tiff,image/png,image/jpeg,image/tiff"
+                        >
+
+
+                        <div
+                            id="preview-nova"
+                            class="preview-container"
+                            hidden
+                        >
+
+                            <img
+                                id="preview-nova-img"
+                                src=""
+                                alt="Pré-visualização da imagem recente"
+                            >
+
+                            <p id="nome-nova"></p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div class="area-botao-analise">
+
+                    <button
+                        type="submit"
+                        id="botao-analise"
+                        class="botao botao-analise"
+                        disabled
+                    >
+                        Iniciar análise
+                    </button>
+
+
+                    <p
+                        id="mensagem-upload"
+                        class="mensagem-upload"
+                        aria-live="polite"
+                    >
+                        Selecione as duas imagens para iniciar a análise.
+                    </p>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- =================================================
+             MONITORAMENTO
+        ================================================= -->
+
+        <section
+            id="monitoramento"
+            class="secao secao-clara"
+        >
+
+            <p class="eyebrow eyebrow-clara">
+                Painel de monitoramento
+            </p>
+
+
+            <h2 class="titulo-secao">
+                Resultados da análise
+            </h2>
+
+
+            <p class="texto-introducao">
+
+                Após a comparação, o sistema apresenta indicadores visuais
+                e explicações para ajudar na interpretação das mudanças.
+
+            </p>
+
+
+            <!-- STATUS -->
+
+            <ul class="status-monitoramento">
+
+                <li class="status-card">
+
+                    <span class="icone">
+                        
+                    </span>
+
+                    <h3>
+                        Monitoramento
+                    </h3>
+
+                    <p id="resultado-status">
+                        Aguardando análise
+                    </p>
+
+                </li>
+
+
+                <li class="status-card">
+
+                    <span class="icone">
+                        
+                    </span>
+
+                    <h3>
+                        Mudança detectada
+                    </h3>
+
+                    <p id="status-percentual">
+                        --
+                    </p>
+
+                </li>
+
+
+                <li class="status-card">
+
+                    <span class="icone">
+                        
+                    </span>
+
+                    <h3>
+                        Intensidade
+                    </h3>
+
+                    <p id="resultado-intensidade">
+                        Aguardando dados
+                    </p>
+
+                </li>
+
+
+                <li class="status-card status-card--alerta">
+
+                    <span class="icone">
+                        
+                    </span>
+
+                    <h3>
+                        Resultado
+                    </h3>
+
+                    <p id="status-classificacao">
+                        Aguardando análise
+                    </p>
+
+                </li>
+
+            </ul>
+
+
+            <!-- RESUMO PRINCIPAL -->
+
+            <div class="resultado-resumo">
+
+                <h3>
+                    Resultado da comparação
+                </h3>
+
+
+                <div class="resultado-principal">
+
+                    <div class="resultado-item">
+
+                        <span>
+                            Percentual de mudança
+                        </span>
+
+                        <strong id="resultado-percentual">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="resultado-item">
+
+                        <span>
+                            Nível detectado
+                        </span>
+
+                        <strong id="resultado-nivel">
+                            Aguardando análise
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <p
+                    id="resultado-classificacao"
+                    class="resultado-classificacao"
+                >
+                    Envie duas imagens para iniciar a comparação.
+                </p>
+
+            </div>
+
+
+            <!-- EXPLICAÇÃO AUTOMÁTICA -->
+
+            <div class="explicacao-analise">
+
+                <div class="explicacao-cabecalho">
+
+                    <span class="explicacao-icone">
+                        🔎
+                    </span>
+
+
+                    <div>
+
+                        <p class="eyebrow eyebrow-clara">
+                            Interpretação
+                        </p>
+
+                        <h3>
+                            O que pode ter ocasionado essa mudança?
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <p
+                    id="resultado-explicacao-principal"
+                    class="resultado-explicacao-principal"
+                >
+                    A análise ainda não foi realizada.
+                </p>
+
+
+                <div class="causas-grid">
+
+                    <article class="causa-card">
+
+                        <span>
+                            
+                        </span>
+
+                        <h4>
+                            Alteração na vegetação
+                        </h4>
+
+                        <p id="causa-vegetacao">
+                            Aguardando análise das imagens.
+                        </p>
+
+                    </article>
+
+
+                    <article class="causa-card">
+
+                        <span>
+                            
+                        </span>
+
+                        <h4>
+                            Alteração no solo
+                        </h4>
+
+                        <p id="causa-solo">
+                            Aguardando análise das imagens.
+                        </p>
+
+                    </article>
+
+
+                    <article class="causa-card">
+
+                        <span>
+                            
+                        </span>
+
+                        <h4>
+                            Condições da imagem
+                        </h4>
+
+                        <p id="causa-condicoes">
+                            Aguardando análise das imagens.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="aviso-interpretacao">
+
+                    <strong>
+                        Importante:
+                    </strong>
+
+                    <p>
+                        Uma diferença visual não confirma, por si só, que ocorreu
+                        desmatamento. Mudanças podem estar relacionadas à vegetação,
+                        exposição do solo, água, sombras, nuvens, iluminação,
+                        estação do ano ou diferenças entre as imagens utilizadas.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 COMPARAÇÃO ANTES E DEPOIS
+            ================================================= -->
+
+            <div
+                class="comparacao-moderna"
+                id="comparacao-imagens"
+            >
+
+                <div class="comparacao-cabecalho">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            Comparação visual
+                        </p>
+
+                        <h3>
+                            Antes e depois
+                        </h3>
+
+                        <p>
+                            Compare as imagens dos dois períodos lado a lado.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="comparacao-status"
+                        id="comparacao-status"
+                    >
+                        Aguardando análise
+                    </div>
+
+                </div>
+
+
+                <div class="comparacao-grade">
+
+
+                    <!-- ANTERIOR -->
+
+                    <article
+                        class="comparacao-card comparacao-card-anterior"
+                    >
+
+                        <div class="comparacao-card-cabecalho">
+
+                            <div class="comparacao-periodo">
+
+                                <span class="comparacao-icone">
+                                    🛰️
+                                </span>
+
+                                <div>
+
+                                    <span class="comparacao-periodo-label">
+                                        ANTES
+                                    </span>
+
+                                    <h4>
+                                        Imagem anterior
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="comparacao-imagem-area">
+
+                            <img
+                                id="resultado-imagem-anterior"
+                                src=""
+                                alt="Imagem anterior da área analisada"
+                                class="comparacao-imagem"
+                            >
+
+                        </div>
+
+
+                        <div class="comparacao-rodape">
+
+                            <span>
+                                Período anterior
+                            </span>
+
+                            <span class="comparacao-indicador">
+                                01
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- RECENTE -->
+
+                    <article
+                        class="comparacao-card comparacao-card-recente"
+                    >
+
+                        <div class="comparacao-card-cabecalho">
+
+                            <div class="comparacao-periodo">
+
+                                <span class="comparacao-icone">
+                                    🌳
+                                </span>
+
+                                <div>
+
+                                    <span class="comparacao-periodo-label">
+                                        AGORA
+                                    </span>
+
+                                    <h4>
+                                        Imagem recente
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="comparacao-imagem-area">
+
+                            <img
+                                id="resultado-imagem-recente"
+                                src=""
+                                alt="Imagem recente da área analisada"
+                                class="comparacao-imagem"
+                            >
+
+                        </div>
+
+
+                        <div class="comparacao-rodape">
+
+                            <span>
+                                Período recente
+                            </span>
+
+                            <span class="comparacao-indicador">
+                                02
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div class="comparacao-informacao">
+
+                    <span>
+                        
+                    </span>
+
+                    <p>
+                        As imagens são exibidas lado a lado em áreas
+                        padronizadas para facilitar a comparação visual.
+                        A proporção original das imagens é preservada.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 MAPAS
+            ================================================= -->
+
+            <div class="mapas-titulo">
+
+                <p class="eyebrow eyebrow-clara">
+                    Visualização espacial
+                </p>
+
+                <h3>
+                    Entenda os mapas gerados
+                </h3>
+
+                <p>
+                    O sistema gera duas visualizações diferentes.
+                    Cada uma representa uma parte específica da comparação.
+                </p>
+
+            </div>
+
+
+            <div class="galeria">
+
+
+                <!-- DIFERENÇA VISUAL -->
+
+                <figure class="card-imagem">
+
+                    <div class="card-imagem-cabecalho">
+
+                        <span class="mapa-numero">
+                            01
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Diferença visual
+                            </h3>
+
+                            <p>
+                                Intensidade das diferenças entre os pixels
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <img
+                        id="resultado-imagem-diferenca"
+                        src=""
+                        alt="Mapa de diferença visual entre as imagens"
+                    >
+
+
+                    <figcaption>
+
+                        <strong>
+                            O que este mapa mostra?
+                        </strong>
+
+                        <p>
+                            Este mapa representa a intensidade da diferença
+                            visual encontrada entre a imagem anterior e a
+                            imagem recente.
+                        </p>
+
+                    </figcaption>
+
+
+                    <div class="legenda-mapa">
+
+                        <h4>
+                            Como interpretar as cores
+                        </h4>
+
+
+                        <div class="legenda-cor-item">
+
+                            <span class="cor-exemplo cor-baixa"></span>
+
+                            <p>
+                                <strong>Áreas escuras:</strong>
+                                apresentam pouca diferença visual.
+                            </p>
+
+                        </div>
+
+
+                        <div class="legenda-cor-item">
+
+                            <span class="cor-exemplo cor-media"></span>
+
+                            <p>
+                                <strong>Tons intermediários:</strong>
+                                representam diferenças moderadas.
+                            </p>
+
+                        </div>
+
+
+                        <div class="legenda-cor-item">
+
+                            <span class="cor-exemplo cor-alta"></span>
+
+                            <p>
+                                <strong>Áreas claras ou intensas:</strong>
+                                apresentam maior diferença entre os pixels.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </figure>
+
+
+                <!-- MAPA DE MUDANÇAS -->
+
+                <figure class="card-imagem">
+
+                    <div class="card-imagem-cabecalho">
+
+                        <span class="mapa-numero">
+                            02
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Mapa de mudanças detectadas
+                            </h3>
+
+                            <p>
+                                Regiões classificadas como visualmente alteradas
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <img
+                        id="resultado-imagem-mapa"
+                        src=""
+                        alt="Mapa das áreas onde foram detectadas mudanças"
+                    >
+
+
+                    <figcaption>
+
+                        <strong>
+                            O que este mapa mostra?
+                        </strong>
+
+                        <p>
+                            O sistema utiliza um limite de diferença para
+                            separar regiões com pequenas variações das regiões
+                            que apresentaram alterações visuais mais intensas.
+                        </p>
+
+                    </figcaption>
+
+
+                    <div class="legenda-mapa">
+
+                        <h4>
+                            Significado das cores
+                        </h4>
+
+
+                        <div class="legenda-cor-item">
+
+                            <span class="cor-exemplo cor-sem-mudanca"></span>
+
+                            <p>
+                                <strong>Fundo escuro:</strong>
+                                região sem mudança visual significativa.
+                            </p>
+
+                        </div>
+
+
+                        <div class="legenda-cor-item">
+
+                            <span class="cor-exemplo cor-mudanca"></span>
+
+                            <p>
+                                <strong>Vermelho ou laranja:</strong>
+                                região onde a diferença visual ultrapassou o
+                                limite utilizado para detectar mudanças.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </figure>
+
+            </div>
+
+
+            <!-- =====================================================
+                 IMPACTO HUMANO E AMBIENTAL
+            ===================================================== -->
+
+            <section
+                id="impacto-humano"
+                class="impacto-humano"
+            >
+
+                <div class="impacto-container">
+
+                    <div class="impacto-cabecalho">
+
+                        <span class="impacto-tag">
+                             ANÁLISE COMPLEMENTAR
+                        </span>
+
+                        <h2>
+                            Impacto potencial na vida humana
+                        </h2>
+
+                        <p>
+                            Com base nas mudanças ambientais detectadas,
+                            o Amazônia IA apresenta possíveis consequências
+                            ambientais e sociais associadas às alterações observadas.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESUMO -->
+
+                    <div class="impacto-resumo">
+
+                        <div class="impacto-resumo-icone">
+                            🌳
+                        </div>
+
+                        <div>
+
+                            <span>
+                                NÍVEL DE IMPACTO POTENCIAL
+                            </span>
+
+                            <h3 id="impacto-titulo">
+                                Aguardando análise
+                            </h3>
+
+                            <p id="impacto-resumo-texto">
+                                Realize uma análise das imagens para identificar
+                                possíveis impactos ambientais e humanos.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INDICADORES -->
+
+                    <div class="impacto-grade">
+
+
+                        <!-- PESSOAS -->
+
+                        <article class="impacto-card">
+
+                            <div class="impacto-card-topo">
+
+                                <div class="impacto-icone">
+                                    👥
+                                </div>
+
+                                <span
+                                    class="impacto-status neutro"
+                                    id="impacto-comunidades-status"
+                                >
+                                    Aguardando
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Comunidades e pessoas
+                            </h3>
+
+                            <p id="impacto-comunidades">
+                                Ainda não existem dados suficientes para
+                                estimar impactos potenciais.
+                            </p>
+
+                        </article>
+
+
+                        <!-- ÁGUA -->
+
+                        <article class="impacto-card">
+
+                            <div class="impacto-card-topo">
+
+                                <div class="impacto-icone">
+                                    💧
+                                </div>
+
+                                <span
+                                    class="impacto-status neutro"
+                                    id="impacto-agua-status"
+                                >
+                                    Aguardando
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Água e recursos hídricos
+                            </h3>
+
+                            <p id="impacto-agua">
+                                A análise será utilizada para apresentar
+                                possíveis relações entre alterações ambientais
+                                e recursos hídricos.
+                            </p>
+
+                        </article>
+
+
+                        <!-- TEMPERATURA -->
+
+                        <article class="impacto-card">
+
+                            <div class="impacto-card-topo">
+
+                                <div class="impacto-icone">
+                                    🌡️
+                                </div>
+
+                                <span
+                                    class="impacto-status neutro"
+                                    id="impacto-temperatura-status"
+                                >
+                                    Aguardando
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Temperatura e conforto térmico
+                            </h3>
+
+                            <p id="impacto-temperatura">
+                                A redução da vegetação pode influenciar
+                                as condições térmicas locais.
+                            </p>
+
+                        </article>
+
+
+                        <!-- CLIMA -->
+
+                        <article class="impacto-card">
+
+                            <div class="impacto-card-topo">
+
+                                <div class="impacto-icone">
+                                    🌧️
+                                </div>
+
+                                <span
+                                    class="impacto-status neutro"
+                                    id="impacto-clima-status"
+                                >
+                                    Aguardando
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Clima e regime de chuvas
+                            </h3>
+
+                            <p id="impacto-clima">
+                                Alterações ambientais extensas podem estar
+                                relacionadas a mudanças nos processos climáticos.
+                            </p>
+
+                        </article>
+
+
+                        <!-- BIODIVERSIDADE -->
+
+                        <article class="impacto-card">
+
+                            <div class="impacto-card-topo">
+
+                                <div class="impacto-icone">
+                                    🦜
+                                </div>
+
+                                <span
+                                    class="impacto-status neutro"
+                                    id="impacto-biodiversidade-status"
+                                >
+                                    Aguardando
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Biodiversidade
+                            </h3>
+
+                            <p id="impacto-biodiversidade">
+                                A análise poderá indicar áreas que merecem
+                                investigação sobre possíveis alterações ambientais.
+                            </p>
+
+                        </article>
+
+
+                        <!-- SOLO -->
+
+                        <article class="impacto-card">
+
+                            <div class="impacto-card-topo">
+
+                                <div class="impacto-icone">
+                                    🟫
+                                </div>
+
+                                <span
+                                    class="impacto-status neutro"
+                                    id="impacto-solo-status"
+                                >
+                                    Aguardando
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Solo e atividades humanas
+                            </h3>
+
+                            <p id="impacto-solo-humano">
+                                Alterações na superfície podem estar relacionadas
+                                a diferentes processos ambientais ou humanos.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- AVISO -->
+
+                    <div class="impacto-aviso">
+
+                        <span>
+                            
+                        </span>
+
+                        <p>
+                            Esta seção apresenta impactos potenciais baseados
+                            nas alterações detectadas nas imagens. Os resultados
+                            não confirmam, isoladamente, a ocorrência de impactos
+                            diretos sobre pessoas ou comunidades.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 LEITURA DOS RESULTADOS
+            ================================================= -->
+
+            <div class="interpretacao-detalhada">
+
+                <p class="eyebrow eyebrow-clara">
+                    Leitura dos resultados
+                </p>
+
+
+                <h3>
+                    Por que o sistema encontrou essas mudanças?
+                </h3>
+
+
+                <p class="texto-interpretacao">
+
+                    O Amazônia IA compara os valores de cor dos pixels da
+                    imagem anterior com os valores correspondentes da imagem
+                    recente. Quando a diferença ultrapassa o limite definido
+                    pelo algoritmo, aquele local é marcado como uma mudança
+                    visual significativa.
+
+                </p>
+
+
+                <div class="interpretacao-passos">
+
+                    <article class="interpretacao-passo">
+
+                        <div class="passo-topo">
+
+                            <span class="passo-numero">
+                                
+                            </span>
+
+                            <span class="passo-icone">
+                                
+                            </span>
+
+                        </div>
+
+                        <h4>
+                            Comparação de pixels
+                        </h4>
+
+                        <p>
+                            Cada região da imagem anterior é comparada com a
+                            mesma região da imagem recente.
+                        </p>
+
+                    </article>
+
+
+                    <article class="interpretacao-passo">
+
+                        <div class="passo-topo">
+
+                            <span class="passo-numero">
+                                
+                            </span>
+
+                            <span class="passo-icone">
+                                
+                            </span>
+
+                        </div>
+
+                        <h4>
+                            Cálculo da diferença
+                        </h4>
+
+                        <p>
+                            O sistema calcula o quanto os valores RGB
+                            mudaram entre os dois períodos.
+                        </p>
+
+                    </article>
+
+
+                    <article class="interpretacao-passo">
+
+                        <div class="passo-topo">
+
+                            <span class="passo-numero">
+                                
+                            </span>
+
+                            <span class="passo-icone">
+                                
+                            </span>
+
+                        </div>
+
+                        <h4>
+                            Aplicação do limite
+                        </h4>
+
+                        <p>
+                            Diferenças pequenas podem ser ignoradas, enquanto
+                            diferenças maiores são classificadas como mudança.
+                        </p>
+
+                    </article>
+
+
+                    <article class="interpretacao-passo">
+
+                        <div class="passo-topo">
+
+                            <span class="passo-numero">
+                                
+                            </span>
+
+                            <span class="passo-icone">
+                                
+                            </span>
+
+                        </div>
+
+                        <h4>
+                            Geração do mapa
+                        </h4>
+
+                        <p>
+                            As regiões detectadas são destacadas visualmente
+                            para facilitar a localização das alterações.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+        <!-- =================================================
+             AUTORA
+        ================================================= -->
+
+        <section
+            class="secao secao-autora"
+        >
+
+            <p class="eyebrow eyebrow-clara">
+                Desenvolvido por
+            </p>
+
+
+            <h2 class="nome-autora">
+                Clara de Aquino Rodrigues
+            </h2>
+
+
+            <p class="curso-autora">
+                Estudante de Engenharia da Computação
+            </p>
+
+
+            <p class="instituicao-autora">
+                Centro Universitário Estácio de Belém
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================================
+         ASSISTENTE AMAZÔNIA IA
+    ================================================= -->
+
+    <button
+        type="button"
+        id="botao-assistente"
+        class="botao-assistente"
+        aria-label="Abrir Assistente Amazônia IA"
+        aria-expanded="false"
+    >
+        💬
+    </button>
+
+
+    <section
+        id="assistente"
+        class="assistente"
+        aria-label="Assistente Amazônia IA"
+        hidden
+    >
+
+        <div class="assistente-cabecalho">
+
+            <div class="assistente-identidade">
+
+                <div class="assistente-avatar">
+                    🌳
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Assistente Amazônia IA
+                    </h2>
+
+                    <p>
+
+                        Inteligência ambiental
+
+                        <span class="status-online"></span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="fechar-assistente"
+                class="assistente-fechar"
+                aria-label="Fechar assistente"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- MENSAGENS -->
+
+        <div
+            id="assistente-mensagens"
+            class="assistente-mensagens"
+        >
+
+            <div class="mensagem mensagem-ia">
+
+                <div class="mensagem-avatar">
+                    🌳
+                </div>
+
+
+                <div class="mensagem-conteudo">
+
+                    <p>
+                        Olá! Eu sou o Assistente Amazônia IA.
+                    </p>
+
+                    <p>
+                        Posso ajudar você a entender a análise, interpretar
+                        as diferenças encontradas e explicar conceitos sobre
+                        monitoramento ambiental.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="assistente-sugestoes">
+
+                <button
+                    type="button"
+                    class="sugestao"
+                    data-pergunta="O que é NDVI?"
+                >
+                    🌿 O que é NDVI?
+                </button>
+
+
+                <button
+                    type="button"
+                    class="sugestao"
+                    data-pergunta="Como o sistema compara as imagens?"
+                >
+                    🛰️ Como funciona?
+                </button>
+
+
+                <button
+                    type="button"
+                    class="sugestao"
+                    data-pergunta="Como interpretar uma mudança significativa?"
+                >
+                    🔎 Interpretar resultado
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORMULÁRIO DO CHAT -->
+
+        <form
+            id="form-assistente"
+            class="assistente-form"
+        >
+
+            <input
+                type="text"
+                id="entrada-assistente"
+                placeholder="Pergunte sobre a análise..."
+                autocomplete="off"
+                maxlength="500"
+                required
+            >
+
+
+            <button
+                type="submit"
+                id="enviar-assistente"
+                aria-label="Enviar mensagem"
+            >
+                ➤
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- =================================================
+         RODAPÉ
+    ================================================= -->
+
+   <!-- =================================================
+     RODAPÉ
+================================================= -->
+
+<footer class="rodape">
+
+    <p>
+        Amazônia IA — tecnologia a serviço da preservação ambiental
+    </p>
+
+    <p>
+        © 2026 Clara de Aquino Rodrigues
+    </p>
+
+</footer>
+
+
+    <!-- =================================================
+         JAVASCRIPT
+    ================================================= -->
+
+    <script>
+
+        document.documentElement.classList.remove("no-js");
+
+    </script>
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+</body>
+
+</html>
