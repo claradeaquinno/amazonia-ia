@@ -775,14 +775,14 @@ def coletar_dados_ambientais(latitude, longitude):
 
         resposta.raise_for_status()
 
-        json_dados = resposta.json()
+        dados_resposta = resposta.json()
 
-        current = json_dados.get(
+        current = dados_resposta.get(
             "current",
             {}
         )
 
-        daily = json_dados.get(
+        daily = dados_resposta.get(
             "daily",
             {}
         )
@@ -828,12 +828,14 @@ def coletar_dados_ambientais(latitude, longitude):
                 "Open-Meteo"
         }
 
-    except Exception as erro:
+    except requests.exceptions.RequestException as e:
 
-        print(
-            "Erro ao consultar dados ambientais:",
-            str(erro)
-        )
+        print(f"Erro ao consultar dados ambientais: {e}")
+
+        dados_resposta = {
+            "current": {},
+            "daily": {}
+        }
 
     return dados
 
