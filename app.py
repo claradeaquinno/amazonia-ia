@@ -140,6 +140,8 @@ def criar_banco():
 
     conexao.commit()
     conexao.close()
+    # ESTA LINHA É A IMPORTANTE
+    criar_banco()
 
     print()
     print("Banco de dados verificado com sucesso!")
