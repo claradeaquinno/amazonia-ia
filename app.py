@@ -1054,22 +1054,6 @@ def historico():
         print("ERRO AO BUSCAR HISTÓRICO:", str(erro))
         return jsonify({"sucesso": False, "mensagem": "Erro ao carregar o histórico."}), 500
 
-@app.route("/historico/<id_analise>", methods=["GET"])
-def buscar_analise(id_analise):
-    try:
-        conexao = conectar_banco()
-        cursor = conexao.cursor()
-        cursor.execute("SELECT * FROM analises WHERE id_analise = ?", (id_analise,))
-        analise = cursor.fetchone()
-        conexao.close()
-
-        if analise is None:
-            return jsonify({"sucesso": False, "mensagem": "Análise não encontrada."}), 404
-
-        return jsonify({"sucesso": True, "analise": dict(analise)})
-    except Exception as erro:
-        return jsonify({"sucesso": False, "mensagem": "Erro ao buscar a análise.", "erro": str(erro)}), 500
-
 @app.route("/perguntar", methods=["POST"])
 def perguntar():
     try:
@@ -1078,6 +1062,54 @@ def perguntar():
                 "sucesso": False,
                 "resposta": "O Assistente Amazônia IA ainda não está configurado. Verifique o arquivo .env."
             }), 500
+
+        dados = request.get_json(silent=True)
+        if not dados or not str(dados.get("pergunta", "")).strip():
+            return jsonify({"sucesso": False, "resposta": "Digite uma pergunta."}), 400
+
+        pergunta = str(dados.get("pergunta")).strip()
+
+        contexto = f"""Você é o Assistente Amazônia IA.
+Responda sempre em português do Brasil.
+Você faz parte de um projeto acadêmico chamado Amazônia IA, voltado para tecnologia, Inteligência Artificial, análise de imagens e monitoramento ambiental da Amazônia.
+O sistema permite comparar imagens de diferentes períodos para identificar mudanças visuais.
+
+REGRAS IMPORTANTES:
+1. Seja natural, educado e amigável.
+2. Responda diretamente à pergunta.
+3. Use linguagem simples e compreensível.
+4. Não invente resultados científicos.
+5. Não afirme que ocorreu desmatamento apenas porque existe diferença visual entre duas imagens.
+6. Explique que diferenças visuais podem ter múltiplas causas, como iluminação, sombras, nuvens, alinhamento, resolução, qualidade da imagem ou mudanças reais na superfície.
+7. Você pode explicar: Inteligência Artificial, Amazônia, monitoramento ambiental, Sentinel-2, NDVI, vegetação, sustentabilidade, processamento de imagens, análise de mudanças visuais.
+8. Use poucos emojis.
+9. Seja objetivo.
+10. Quando necessário, deixe claro que uma mudança visual não representa confirmação automática de desmatamento.
+
+PERGUNTA DO USUÁRIO:
+{pergunta}"""
+
+        resposta_gemini = client.models.generate_content(
+            model="gemini-3.6-flash",
+            contents=contexto
+        )
+
+        resposta = getattr(resposta_gemini, "text", None) or "Não consegui gerar uma resposta agora. Tente novamente."
+
+        return jsonify({"sucesso": True, "resposta": resposta})
+
+    except Exception as erro:
+        print()
+        print("=" * 60)
+        print("ERRO NO GEMINI")
+        print("=" * 60)
+        print("Tipo:", type(erro).__name__)
+        print("Erro:", str(erro))
+        return jsonify({
+            "sucesso": False,
+            "resposta": "Ocorreu um erro ao consultar o Assistente Amazônia IA.",
+            "erro": str(erro)
+        }), 500
 
         dados = request.get_json(silent=True)
         if not dados or not str(dados.get("pergunta", "")).strip():
@@ -1107,7 +1139,7 @@ PERGUNTA DO USUÁRIO:
 {pergunta}
 """
         resposta_gemini = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.6-flash",
             contents=contexto
         )
 
