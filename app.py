@@ -87,41 +87,152 @@ app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
 # ========================
 # BANCO DE DADOS
 # ========================
+
 def conectar_banco():
     conexao = sqlite3.connect(str(BANCO_ARQUIVO))
     conexao.row_factory = sqlite3.Row
     return conexao
 
+
 def criar_banco():
     conexao = conectar_banco()
     cursor = conexao.cursor()
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS analises (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        id_analise TEXT NOT NULL UNIQUE,
-        data_analise TEXT NOT NULL,
-        percentual_mudanca REAL,
-        intensidade_media REAL,
-        classificacao TEXT,
-        nivel TEXT,
-        interpretacao TEXT,
-        conclusao TEXT,
-        regiao_mais_alterada TEXT,
-        tipo_distribuicao TEXT,
-        imagem_anterior TEXT,
-        imagem_recente TEXT,
-        imagem_diferenca TEXT,
-        imagem_mapa TEXT
-    )
-    """)
-    conexao.commit()
-    conexao.close()
+
+    try:
+        # -------------------------------------------------
+        # 1. Cria a tabela caso ela ainda não exista
+        # -------------------------------------------------
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS analises (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id_analise TEXT NOT NULL UNIQUE,
+            data_analise TEXT NOT NULL,
+
+            versao_algoritmo TEXT,
+
+            percentual_mudanca REAL,
+            pixels_alterados INTEGER,
+            total_pixels INTEGER,
+            intensidade_media REAL,
+            limiar_mudanca REAL,
+
+            classificacao TEXT,
+            nivel TEXT,
+
+            latitude REAL,
+            longitude REAL,
+
+            interpretacao TEXT,
+            conclusao TEXT,
+
+            regiao_mais_alterada TEXT,
+            tipo_distribuicao TEXT,
+
+            imagem_anterior TEXT,
+            imagem_recente TEXT,
+            imagem_diferenca TEXT,
+            imagem_mapa TEXT
+        )
+        """)
+
+        # -------------------------------------------------
+        # 2. Descobre quais colunas já existem
+        # -------------------------------------------------
+        cursor.execute("PRAGMA table_info(analises)")
+        colunas_existentes = {
+            coluna["name"]
+            for coluna in cursor.fetchall()
+        }
+
+        # -------------------------------------------------
+        # 3. Colunas novas que queremos adicionar
+        # -------------------------------------------------
+        novas_colunas = {
+            "versao_algoritmo": "TEXT",
+            "pixels_alterados": "INTEGER",
+            "total_pixels": "INTEGER",
+            "limiar_mudanca": "REAL",
+            "latitude": "REAL",
+            "longitude": "REAL"
+        }
+
+        # -------------------------------------------------
+        # 4. Adiciona somente as colunas que estão faltando
+        # -------------------------------------------------
+        for nome_coluna, tipo_coluna in novas_colunas.items():
+            if nome_coluna not in colunas_existentes:
+                cursor.execute(
+                    f"ALTER TABLE analises ADD COLUMN {nome_coluna} {tipo_coluna}"
+                )
+
+                print(
+                    f"Coluna adicionada ao banco: "
+                    f"{nome_coluna} ({tipo_coluna})"
+                )
+
+        conexao.commit()
+
+    except Exception:
+        conexao.rollback()
+        raise
+
+    finally:
+        conexao.close()
 
 # Inicializa o banco
 criar_banco()
 print()
 print("Banco de dados verificado com sucesso!")
 print("Arquivo:", BANCO_ARQUIVO)
+
+# def salvar_historico(id_analise, resultado):
+#     conexao = conectar_banco()
+#     cursor = conexao.cursor()
+#     data_analise = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+#     distribuicao = resultado.get("distribuicao", {})
+
+#     cursor.execute("""
+#     INSERT INTO analises (
+#         id_analise,
+#         data_analise,
+#         percentual_mudanca,
+#         intensidade_media,
+#         classificacao,
+#         nivel,
+#         interpretacao,
+#         conclusao,
+#         regiao_mais_alterada,
+#         tipo_distribuicao,
+#         imagem_anterior,
+#         imagem_recente,
+#         imagem_diferenca,
+#         imagem_mapa
+#     )
+#     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+#     """, (
+#         id_analise,
+#         data_analise,
+#         resultado.get("percentual_mudanca"),
+#         resultado.get("intensidade_media"),
+#         resultado.get("classificacao"),
+#         resultado.get("nivel"),
+#         resultado.get("interpretacao"),
+#         resultado.get("conclusao"),
+#         distribuicao.get("regiao_mais_alterada"),
+#         distribuicao.get("tipo_distribuicao"),
+#         resultado.get("imagem_anterior"),
+#         resultado.get("imagem_recente"),
+#         resultado.get("imagem_diferenca"),
+#         resultado.get("imagem_mapa")
+#     ))
+#     conexao.commit()
+#     conexao.close()
+#     print()
+#     print("=" * 60)
+#     print("HISTÓRICO SALVO")
+#     print("=" * 60)
+#     print("ID:", id_analise)
+#     print("Data:", data_analise)
 
 def salvar_historico(id_analise, resultado):
     conexao = conectar_banco()
@@ -144,9 +255,15 @@ def salvar_historico(id_analise, resultado):
         imagem_anterior,
         imagem_recente,
         imagem_diferenca,
-        imagem_mapa
+        imagem_mapa,
+        versao_algoritmo,
+        pixels_alterados,
+        total_pixels,
+        limiar_mudanca,
+        latitude,
+        longitude
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         id_analise,
         data_analise,
@@ -161,7 +278,13 @@ def salvar_historico(id_analise, resultado):
         resultado.get("imagem_anterior"),
         resultado.get("imagem_recente"),
         resultado.get("imagem_diferenca"),
-        resultado.get("imagem_mapa")
+        resultado.get("imagem_mapa"),
+        resultado.get("versao_algoritmo"),
+        resultado.get("pixels_alterados"),
+        resultado.get("total_pixels"),
+        resultado.get("limiar_mudanca"),
+        resultado.get("latitude"),
+        resultado.get("longitude")
     ))
     conexao.commit()
     conexao.close()
@@ -171,6 +294,8 @@ def salvar_historico(id_analise, resultado):
     print("=" * 60)
     print("ID:", id_analise)
     print("Data:", data_analise)
+    print("Latitude:", resultado.get("latitude"))
+    print("Longitude:", resultado.get("longitude"))
 
 # ========================
 # EXTENSÕES PERMITIDAS
@@ -186,13 +311,17 @@ def arquivo_permitido(nome):
 # ========================
 # PREPARAR IMAGEM
 # ========================
+
+TAMANHO_PADRAO = (800, 600)
 def preparar_imagem(caminho):
-    imagem = Image.open(caminho)
-    imagem.load()
-    imagem = imagem.convert("RGB")
-    tamanho_padrao = (800, 600)
-    imagem = imagem.resize(tamanho_padrao, Image.Resampling.LANCZOS)
-    return imagem
+    with Image.open(caminho) as imagem:
+        imagem.load()
+        imagem = imagem.convert("RGB")
+        imagem = imagem.resize(
+            TAMANHO_PADRAO,
+            Image.Resampling.LANCZOS
+        )
+        return imagem.copy()
 
 # ========================
 # ANALISAR DISTRIBUIÇÃO
@@ -822,6 +951,7 @@ def calcular_indicadores_percentuais(imagem_recente, mascara_mudanca, intensidad
 # ========================
 # COMPARAÇÃO DE IMAGENS
 # ========================
+VERSAO_ALGORITMO = "visual-diff-1.0"
 def comparar_imagens(caminho_anterior, caminho_recente, id_analise):
     print()
     print("=" * 60)
@@ -905,12 +1035,18 @@ def comparar_imagens(caminho_anterior, caminho_recente, id_analise):
     print("Percentual:", f"{percentual_mudanca:.2f}%")
     print("Intensidade:", f"{intensidade_media:.2f}")
     print("Classificação:", classificacao)
+    print("Total de pixels:", total_pixels)
+    print("Limiar de mudança:", LIMIAR_MUDANCA)
+    print("Versão do algoritmo:", VERSAO_ALGORITMO)
     print("=" * 60)
 
     return {
         "percentual_mudanca": round(float(percentual_mudanca), 2),
         "intensidade_media": round(float(intensidade_media), 2),
         "pixels_alterados": pixels_alterados,
+        "total_pixels": int(total_pixels),
+        "limiar_mudanca": LIMIAR_MUDANCA,
+        "versao_algoritmo": VERSAO_ALGORITMO,
         "classificacao": classificacao,
         "nivel": nivel,
         "interpretacao": interpretacao,
@@ -1054,110 +1190,10 @@ def historico():
         print("ERRO AO BUSCAR HISTÓRICO:", str(erro))
         return jsonify({"sucesso": False, "mensagem": "Erro ao carregar o histórico."}), 500
 
-@app.route("/perguntar", methods=["POST"])
-def perguntar():
-    try:
-        if client is None:
-            return jsonify({
-                "sucesso": False,
-                "resposta": "O Assistente Amazônia IA ainda não está configurado. Verifique o arquivo .env."
-            }), 500
+# ========================
+# ASSISTENTE GEMINI
+# ========================
 
-        dados = request.get_json(silent=True)
-        if not dados or not str(dados.get("pergunta", "")).strip():
-            return jsonify({"sucesso": False, "resposta": "Digite uma pergunta."}), 400
-
-        pergunta = str(dados.get("pergunta")).strip()
-
-        contexto = f"""Você é o Assistente Amazônia IA.
-Responda sempre em português do Brasil.
-Você faz parte de um projeto acadêmico chamado Amazônia IA, voltado para tecnologia, Inteligência Artificial, análise de imagens e monitoramento ambiental da Amazônia.
-O sistema permite comparar imagens de diferentes períodos para identificar mudanças visuais.
-
-REGRAS IMPORTANTES:
-1. Seja natural, educado e amigável.
-2. Responda diretamente à pergunta.
-3. Use linguagem simples e compreensível.
-4. Não invente resultados científicos.
-5. Não afirme que ocorreu desmatamento apenas porque existe diferença visual entre duas imagens.
-6. Explique que diferenças visuais podem ter múltiplas causas, como iluminação, sombras, nuvens, alinhamento, resolução, qualidade da imagem ou mudanças reais na superfície.
-7. Você pode explicar: Inteligência Artificial, Amazônia, monitoramento ambiental, Sentinel-2, NDVI, vegetação, sustentabilidade, processamento de imagens, análise de mudanças visuais.
-8. Use poucos emojis.
-9. Seja objetivo.
-10. Quando necessário, deixe claro que uma mudança visual não representa confirmação automática de desmatamento.
-
-PERGUNTA DO USUÁRIO:
-{pergunta}"""
-
-        resposta_gemini = client.models.generate_content(
-            model="gemini-3.6-flash",
-            contents=contexto
-        )
-
-        resposta = getattr(resposta_gemini, "text", None) or "Não consegui gerar uma resposta agora. Tente novamente."
-
-        return jsonify({"sucesso": True, "resposta": resposta})
-
-    except Exception as erro:
-        print()
-        print("=" * 60)
-        print("ERRO NO GEMINI")
-        print("=" * 60)
-        print("Tipo:", type(erro).__name__)
-        print("Erro:", str(erro))
-        return jsonify({
-            "sucesso": False,
-            "resposta": "Ocorreu um erro ao consultar o Assistente Amazônia IA.",
-            "erro": str(erro)
-        }), 500
-
-        dados = request.get_json(silent=True)
-        if not dados or not str(dados.get("pergunta", "")).strip():
-            return jsonify({"sucesso": False, "resposta": "Digite uma pergunta."}), 400
-
-        pergunta = str(dados.get("pergunta")).strip()
-
-        contexto = f"""
-Você é o Assistente Amazônia IA.
-Responda sempre em português do Brasil.
-Você faz parte de um projeto acadêmico chamado Amazônia IA, voltado para tecnologia, Inteligência Artificial, análise de imagens e monitoramento ambiental da Amazônia.
-O sistema permite comparar imagens de diferentes períodos para identificar mudanças visuais.
-
-REGRAS IMPORTANTES:
-1. Seja natural, educado e amigável.
-2. Responda diretamente à pergunta.
-3. Use linguagem simples e compreensível.
-4. Não invente resultados científicos.
-5. Não afirme que ocorreu desmatamento apenas porque existe diferença visual entre duas imagens.
-6. Explique que diferenças visuais podem ter múltiplas causas, como iluminação, sombras, nuvens, alinhamento, resolução, qualidade da imagem ou mudanças reais na superfície.
-7. Você pode explicar: Inteligência Artificial, Amazônia, monitoramento ambiental, Sentinel-2, NDVI, vegetação, sustentabilidade, processamento de imagens, análise de mudanças visuais.
-8. Use poucos emojis.
-9. Seja objetivo.
-10. Quando necessário, deixe claro que uma mudança visual não representa confirmação automática de desmatamento.
-
-PERGUNTA DO USUÁRIO:
-{pergunta}
-"""
-        resposta_gemini = client.models.generate_content(
-            model="gemini-3.6-flash",
-            contents=contexto
-        )
-
-        resposta = getattr(resposta_gemini, "text", None) or "Não consegui gerar uma resposta agora. Tente novamente."
-        return jsonify({"sucesso": True, "resposta": resposta})
-
-    except Exception as erro:
-        print()
-        print("=" * 60)
-        print("ERRO NO GEMINI")
-        print("=" * 60)
-        print("Tipo:", type(erro).__name__)
-        print("Erro:", str(erro))
-        return jsonify({
-            "sucesso": False,
-            "resposta": "Ocorreu um erro ao consultar o Assistente Amazônia IA.",
-            "erro": str(erro)
-        }), 500
 
 @app.errorhandler(413)
 def arquivo_muito_grande(erro):
@@ -1171,7 +1207,7 @@ def pagina_nao_encontrada(erro):
 # INICIAR SERVIDOR
 # ========================
 if __name__ == "__main__":
-    criar_banco()
+    
     print()
     print("=" * 60)
     print("AMAZÔNIA IA")
