@@ -309,6 +309,32 @@ def arquivo_permitido(nome):
     return extensao in EXTENSOES_PERMITIDAS
 
 # ========================
+# VALIDAR DIMENSÕES
+# ========================
+MAX_PIXELS_IMAGEM = 50_000_000  # 50 megapixels por imagem
+MIN_LADO_IMAGEM = 64            # pixels de largura e de altura
+
+def validar_dimensoes(caminho, rotulo):
+    """Lê só o cabeçalho da imagem. Retorna uma mensagem de erro ou None se estiver ok."""
+    try:
+        with Image.open(caminho) as imagem:
+            largura, altura = imagem.size
+    except Image.DecompressionBombError:
+        return f"A {rotulo} tem dimensões grandes demais."
+
+    if min(largura, altura) < MIN_LADO_IMAGEM:
+        return f"A {rotulo} precisa ter pelo menos {MIN_LADO_IMAGEM} pixels de largura e de altura."
+
+    if largura * altura > MAX_PIXELS_IMAGEM:
+        return (
+            f"A {rotulo} tem {largura} x {altura} pixels "
+            f"({largura * altura // 1_000_000} milhões). "
+            f"O limite é de {MAX_PIXELS_IMAGEM // 1_000_000} milhões de pixels por imagem."
+        )
+
+    return None
+
+# ========================
 # PREPARAR IMAGEM
 # ========================
 
@@ -1128,6 +1154,15 @@ def analisar():
         imagem_anterior.save(str(caminho_anterior))
         imagem_recente.save(str(caminho_recente))
 
+        # Validar dimensões (lê só o cabeçalho, antes de carregar os pixels)
+        for caminho, rotulo in (
+            (caminho_anterior, "imagem anterior"),
+            (caminho_recente, "imagem recente"),
+        ):
+            mensagem_dimensao = validar_dimensoes(caminho, rotulo)
+            if mensagem_dimensao:
+                return jsonify({"sucesso": False, "mensagem": mensagem_dimensao}), 400
+
         # Testar integridade
         with Image.open(caminho_anterior) as teste_img:
             teste_img.verify()
@@ -1165,7 +1200,6 @@ def analisar():
         return jsonify({
             "sucesso": False,
             "mensagem": "Erro interno durante a análise.",
-            "erro": str(erro)
         }), 500
     finally:
         for caminho in [caminho_anterior, caminho_recente]:
@@ -1178,14 +1212,32 @@ def analisar():
 @app.route("/historico", methods=["GET"])
 def historico():
     try:
+        pagina = request.args.get("pagina", default=1, type=int)
+        por_pagina = request.args.get("por_pagina", default=20, type=int)
+        pagina = max(1, pagina)
+        por_pagina = max(1, min(por_pagina, 100))
+        deslocamento = (pagina - 1) * por_pagina
+
         conexao = conectar_banco()
-        cursor = conexao.cursor()
-        cursor.execute("SELECT * FROM analises ORDER BY id DESC")
-        analises = cursor.fetchall()
-        conexao.close()
+        try:
+            cursor = conexao.cursor()
+            total = cursor.execute("SELECT COUNT(*) FROM analises").fetchone()[0]
+            cursor.execute(
+                "SELECT * FROM analises ORDER BY id DESC LIMIT ? OFFSET ?",
+                (por_pagina, deslocamento),
+            )
+            analises = cursor.fetchall()
+        finally:
+            conexao.close()
 
         lista = [dict(analise) for analise in analises]
-        return jsonify({"sucesso": True, "total": len(lista), "analises": lista})
+        return jsonify({
+            "sucesso": True,
+            "total": total,
+            "pagina": pagina,
+            "por_pagina": por_pagina,
+            "analises": lista,
+        })
     except Exception as erro:
         print("ERRO AO BUSCAR HISTÓRICO:", str(erro))
         return jsonify({"sucesso": False, "mensagem": "Erro ao carregar o histórico."}), 500
