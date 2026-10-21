@@ -9,35 +9,22 @@
 
     <title>Amazônia IA | Monitoramento Inteligente do Desmatamento</title>
 
-    <meta
-        name="description"
-        content="Sistema inteligente para comparar imagens de diferentes períodos e identificar mudanças ambientais."
-    >
+    <meta name="description"
+        content="Sistema inteligente para comparar imagens de diferentes períodos e identificar mudanças ambientais.">
 
     <!-- GOOGLE FONTS -->
 
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-        rel="stylesheet"
-    >
+        rel="stylesheet">
 
     <!-- CSS -->
 
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
-    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 
@@ -48,10 +35,7 @@
          ACESSIBILIDADE
     ================================================= -->
 
-    <a
-        class="pular-para-conteudo"
-        href="#inicio"
-    >
+    <a class="pular-para-conteudo" href="#inicio">
         Pular para o conteúdo
     </a>
 
@@ -62,19 +46,12 @@
 
     <header class="cabecalho">
 
-        <a
-            href="#inicio"
-            class="logo"
-            aria-label="Amazônia IA - início"
-        >
+        <a href="#inicio" class="logo" aria-label="Amazônia IA - início">
 
             <span class="logo-marca">
 
-                <img
-                    src="{{ url_for('static', filename='logo-amazonia-ia.png') }}"
-                    alt="Amazônia IA"
-                    class="logo-imagem"
-                >
+                <img src="{{ url_for('static', filename='logo-amazonia-ia.png') }}" alt="Amazônia IA"
+                    class="logo-imagem">
 
             </span>
 
@@ -109,15 +86,9 @@
              HERO
         ================================================= -->
 
-        <section
-            id="inicio"
-            class="hero"
-        >
+        <section id="inicio" class="hero">
 
-            <div
-                class="hero-scan"
-                aria-hidden="true"
-            ></div>
+            <div class="hero-scan" aria-hidden="true"></div>
 
 
             <div class="hero-conteudo">
@@ -141,10 +112,7 @@
 
                     Amazônia
 
-                    <span
-                        class="ponto-ndvi"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="ponto-ndvi" aria-hidden="true"></span>
 
                     IA
 
@@ -164,10 +132,7 @@
                 </p>
 
 
-                <a
-                    href="#nova-analise"
-                    class="botao"
-                >
+                <a href="#nova-analise" class="botao">
 
                     Iniciar nova análise
 
@@ -178,11 +143,7 @@
                 </a>
 
 
-                <div
-                    class="legenda-ndvi"
-                    role="img"
-                    aria-label="Escala visual de vegetação"
-                >
+                <div class="legenda-ndvi" role="img" aria-label="Escala visual de vegetação">
 
                     <span class="legenda-rotulo">
                         Vegetação
@@ -209,10 +170,7 @@
              SOBRE
         ================================================= -->
 
-        <section
-            id="sobre"
-            class="secao secao-clara"
-        >
+        <section id="sobre" class="secao secao-clara">
 
             <p class="eyebrow eyebrow-clara">
                 Sobre o projeto
@@ -255,10 +213,7 @@
              COMO FUNCIONA
         ================================================= -->
 
-        <section
-            id="como-funciona"
-            class="secao secao-escura"
-        >
+        <section id="como-funciona" class="secao secao-escura">
 
             <p class="eyebrow">
                 Pipeline de análise
@@ -352,10 +307,7 @@
              NOVA ANÁLISE
         ================================================= -->
 
-        <section
-            id="nova-analise"
-            class="secao secao-clara"
-        >
+        <section id="nova-analise" class="secao secao-clara">
 
             <p class="eyebrow eyebrow-clara">
                 Nova análise
@@ -401,12 +353,8 @@
                     </p>
 
 
-                    <a
-                        href="https://browser.dataspace.copernicus.eu/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="botao-copernicus"
-                    >
+                    <a href="https://browser.dataspace.copernicus.eu/" target="_blank" rel="noopener noreferrer"
+                        class="botao-copernicus">
 
                         Abrir Copernicus Browser
 
@@ -423,11 +371,7 @@
 
             <!-- FORMULÁRIO -->
 
-            <form
-                id="form-analise"
-                class="form-analise"
-                enctype="multipart/form-data"
-            >
+            <form id="form-analise" class="form-analise" enctype="multipart/form-data">
 
                 <div class="area-upload">
 
@@ -458,10 +402,7 @@
                         </div>
 
 
-                        <label
-                            for="imagem-antiga"
-                            class="upload-area"
-                        >
+                        <label for="imagem-antiga" class="upload-area">
 
                             <span class="upload-icone">
                                 🛰️
@@ -478,26 +419,13 @@
                         </label>
 
 
-                        <input
-                            type="file"
-                            id="imagem-antiga"
-                            name="imagem_antiga"
-                            class="input-arquivo"
-                            accept=".png,.jpg,.jpeg,.tif,.tiff,image/png,image/jpeg,image/tiff"
-                        >
+                        <input type="file" id="imagem-antiga" name="imagem_antiga" class="input-arquivo"
+                            accept=".png,.jpg,.jpeg,.tif,.tiff,image/png,image/jpeg,image/tiff">
 
 
-                        <div
-                            id="preview-antiga"
-                            class="preview-container"
-                            hidden
-                        >
+                        <div id="preview-antiga" class="preview-container" hidden>
 
-                            <img
-                                id="preview-antiga-img"
-                                src=""
-                                alt="Pré-visualização da imagem anterior"
-                            >
+                            <img id="preview-antiga-img" src="" alt="Pré-visualização da imagem anterior">
 
                             <p id="nome-antiga"></p>
 
@@ -532,10 +460,7 @@
                         </div>
 
 
-                        <label
-                            for="imagem-nova"
-                            class="upload-area"
-                        >
+                        <label for="imagem-nova" class="upload-area">
 
                             <span class="upload-icone">
                                 🌳
@@ -552,26 +477,13 @@
                         </label>
 
 
-                        <input
-                            type="file"
-                            id="imagem-nova"
-                            name="imagem_nova"
-                            class="input-arquivo"
-                            accept=".png,.jpg,.jpeg,.tif,.tiff,image/png,image/jpeg,image/tiff"
-                        >
+                        <input type="file" id="imagem-nova" name="imagem_nova" class="input-arquivo"
+                            accept=".png,.jpg,.jpeg,.tif,.tiff,image/png,image/jpeg,image/tiff">
 
 
-                        <div
-                            id="preview-nova"
-                            class="preview-container"
-                            hidden
-                        >
+                        <div id="preview-nova" class="preview-container" hidden>
 
-                            <img
-                                id="preview-nova-img"
-                                src=""
-                                alt="Pré-visualização da imagem recente"
-                            >
+                            <img id="preview-nova-img" src="" alt="Pré-visualização da imagem recente">
 
                             <p id="nome-nova"></p>
 
@@ -584,21 +496,12 @@
 
                 <div class="area-botao-analise">
 
-                    <button
-                        type="submit"
-                        id="botao-analise"
-                        class="botao botao-analise"
-                        disabled
-                    >
+                    <button type="submit" id="botao-analise" class="botao botao-analise" disabled>
                         Iniciar análise
                     </button>
 
 
-                    <p
-                        id="mensagem-upload"
-                        class="mensagem-upload"
-                        aria-live="polite"
-                    >
+                    <p id="mensagem-upload" class="mensagem-upload" aria-live="polite">
                         Selecione as duas imagens para iniciar a análise.
                     </p>
 
@@ -613,10 +516,7 @@
              MONITORAMENTO
         ================================================= -->
 
-        <section
-            id="monitoramento"
-            class="secao secao-clara"
-        >
+        <section id="monitoramento" class="secao secao-clara">
 
             <p class="eyebrow eyebrow-clara">
                 Painel de monitoramento
@@ -643,7 +543,7 @@
                 <li class="status-card">
 
                     <span class="icone">
-                        
+
                     </span>
 
                     <h3>
@@ -660,7 +560,7 @@
                 <li class="status-card">
 
                     <span class="icone">
-                        
+
                     </span>
 
                     <h3>
@@ -677,7 +577,7 @@
                 <li class="status-card">
 
                     <span class="icone">
-                        
+
                     </span>
 
                     <h3>
@@ -694,7 +594,7 @@
                 <li class="status-card status-card--alerta">
 
                     <span class="icone">
-                        
+
                     </span>
 
                     <h3>
@@ -749,10 +649,7 @@
                 </div>
 
 
-                <p
-                    id="resultado-classificacao"
-                    class="resultado-classificacao"
-                >
+                <p id="resultado-classificacao" class="resultado-classificacao">
                     Envie duas imagens para iniciar a comparação.
                 </p>
 
@@ -785,10 +682,7 @@
                 </div>
 
 
-                <p
-                    id="resultado-explicacao-principal"
-                    class="resultado-explicacao-principal"
-                >
+                <p id="resultado-explicacao-principal" class="resultado-explicacao-principal">
                     A análise ainda não foi realizada.
                 </p>
 
@@ -798,7 +692,7 @@
                     <article class="causa-card">
 
                         <span>
-                            
+
                         </span>
 
                         <h4>
@@ -815,7 +709,7 @@
                     <article class="causa-card">
 
                         <span>
-                            
+
                         </span>
 
                         <h4>
@@ -832,7 +726,7 @@
                     <article class="causa-card">
 
                         <span>
-                            
+
                         </span>
 
                         <h4>
@@ -870,10 +764,7 @@
                  COMPARAÇÃO ANTES E DEPOIS
             ================================================= -->
 
-            <div
-                class="comparacao-moderna"
-                id="comparacao-imagens"
-            >
+            <div class="comparacao-moderna" id="comparacao-imagens">
 
                 <div class="comparacao-cabecalho">
 
@@ -894,10 +785,7 @@
                     </div>
 
 
-                    <div
-                        class="comparacao-status"
-                        id="comparacao-status"
-                    >
+                    <div class="comparacao-status" id="comparacao-status">
                         Aguardando análise
                     </div>
 
@@ -909,9 +797,7 @@
 
                     <!-- ANTERIOR -->
 
-                    <article
-                        class="comparacao-card comparacao-card-anterior"
-                    >
+                    <article class="comparacao-card comparacao-card-anterior">
 
                         <div class="comparacao-card-cabecalho">
 
@@ -940,12 +826,8 @@
 
                         <div class="comparacao-imagem-area">
 
-                            <img
-                                id="resultado-imagem-anterior"
-                                src=""
-                                alt="Imagem anterior da área analisada"
-                                class="comparacao-imagem"
-                            >
+                            <img id="resultado-imagem-anterior" src="" alt="Imagem anterior da área analisada"
+                                class="comparacao-imagem">
 
                         </div>
 
@@ -967,9 +849,7 @@
 
                     <!-- RECENTE -->
 
-                    <article
-                        class="comparacao-card comparacao-card-recente"
-                    >
+                    <article class="comparacao-card comparacao-card-recente">
 
                         <div class="comparacao-card-cabecalho">
 
@@ -998,12 +878,8 @@
 
                         <div class="comparacao-imagem-area">
 
-                            <img
-                                id="resultado-imagem-recente"
-                                src=""
-                                alt="Imagem recente da área analisada"
-                                class="comparacao-imagem"
-                            >
+                            <img id="resultado-imagem-recente" src="" alt="Imagem recente da área analisada"
+                                class="comparacao-imagem">
 
                         </div>
 
@@ -1028,7 +904,7 @@
                 <div class="comparacao-informacao">
 
                     <span>
-                        
+
                     </span>
 
                     <p>
@@ -1092,11 +968,7 @@
                     </div>
 
 
-                    <img
-                        id="resultado-imagem-diferenca"
-                        src=""
-                        alt="Mapa de diferença visual entre as imagens"
-                    >
+                    <img id="resultado-imagem-diferenca" src="" alt="Mapa de diferença visual entre as imagens">
 
 
                     <figcaption>
@@ -1186,11 +1058,7 @@
                     </div>
 
 
-                    <img
-                        id="resultado-imagem-mapa"
-                        src=""
-                        alt="Mapa das áreas onde foram detectadas mudanças"
-                    >
+                    <img id="resultado-imagem-mapa" src="" alt="Mapa das áreas onde foram detectadas mudanças">
 
 
                     <figcaption>
@@ -1250,17 +1118,14 @@
                  IMPACTO HUMANO E AMBIENTAL
             ===================================================== -->
 
-            <section
-                id="impacto-humano"
-                class="impacto-humano"
-            >
+            <section id="impacto-humano" class="impacto-humano">
 
                 <div class="impacto-container">
 
                     <div class="impacto-cabecalho">
 
                         <span class="impacto-tag">
-                             ANÁLISE COMPLEMENTAR
+                            ANÁLISE COMPLEMENTAR
                         </span>
 
                         <h2>
@@ -1319,10 +1184,7 @@
                                     👥
                                 </div>
 
-                                <span
-                                    class="impacto-status neutro"
-                                    id="impacto-comunidades-status"
-                                >
+                                <span class="impacto-status neutro" id="impacto-comunidades-status">
                                     Aguardando
                                 </span>
 
@@ -1350,10 +1212,7 @@
                                     💧
                                 </div>
 
-                                <span
-                                    class="impacto-status neutro"
-                                    id="impacto-agua-status"
-                                >
+                                <span class="impacto-status neutro" id="impacto-agua-status">
                                     Aguardando
                                 </span>
 
@@ -1382,10 +1241,7 @@
                                     🌡️
                                 </div>
 
-                                <span
-                                    class="impacto-status neutro"
-                                    id="impacto-temperatura-status"
-                                >
+                                <span class="impacto-status neutro" id="impacto-temperatura-status">
                                     Aguardando
                                 </span>
 
@@ -1413,10 +1269,7 @@
                                     🌧️
                                 </div>
 
-                                <span
-                                    class="impacto-status neutro"
-                                    id="impacto-clima-status"
-                                >
+                                <span class="impacto-status neutro" id="impacto-clima-status">
                                     Aguardando
                                 </span>
 
@@ -1444,10 +1297,7 @@
                                     🦜
                                 </div>
 
-                                <span
-                                    class="impacto-status neutro"
-                                    id="impacto-biodiversidade-status"
-                                >
+                                <span class="impacto-status neutro" id="impacto-biodiversidade-status">
                                     Aguardando
                                 </span>
 
@@ -1475,10 +1325,7 @@
                                     🟫
                                 </div>
 
-                                <span
-                                    class="impacto-status neutro"
-                                    id="impacto-solo-status"
-                                >
+                                <span class="impacto-status neutro" id="impacto-solo-status">
                                     Aguardando
                                 </span>
 
@@ -1503,7 +1350,7 @@
                     <div class="impacto-aviso">
 
                         <span>
-                            
+
                         </span>
 
                         <p>
@@ -1554,11 +1401,11 @@
                         <div class="passo-topo">
 
                             <span class="passo-numero">
-                                
+
                             </span>
 
                             <span class="passo-icone">
-                                
+
                             </span>
 
                         </div>
@@ -1580,11 +1427,11 @@
                         <div class="passo-topo">
 
                             <span class="passo-numero">
-                                
+
                             </span>
 
                             <span class="passo-icone">
-                                
+
                             </span>
 
                         </div>
@@ -1606,11 +1453,11 @@
                         <div class="passo-topo">
 
                             <span class="passo-numero">
-                                
+
                             </span>
 
                             <span class="passo-icone">
-                                
+
                             </span>
 
                         </div>
@@ -1632,11 +1479,11 @@
                         <div class="passo-topo">
 
                             <span class="passo-numero">
-                                
+
                             </span>
 
                             <span class="passo-icone">
-                                
+
                             </span>
 
                         </div>
@@ -1656,14 +1503,49 @@
 
             </div>
 
+        </section>
+
+        <!-- =================================================
+             HISTÓRICO DAS ANÁLISES
+        ================================================= -->
+
+        <section id="historico" class="secao secao-clara">
+
+            <p class="eyebrow eyebrow-clara">Histórico</p>
+
+            <h2 class="titulo-secao">Análises anteriores</h2>
+
+            <p class="texto-introducao">
+                Veja as comparações já realizadas neste sistema e abra cada uma
+                para ver as imagens, os números e a interpretação.
+            </p>
+
+            <p id="historico-status" class="hist-status" aria-live="polite">
+                Carregando histórico...
+            </p>
+
+            <div id="historico-lista" class="hist-lista"></div>
+
+            <nav class="hist-paginacao" aria-label="Paginação do histórico">
+                <button type="button" id="historico-anterior" class="hist-botao" disabled>Anterior</button>
+                <span id="historico-pagina">Página 1</span>
+                <button type="button" id="historico-proxima" class="hist-botao" disabled>Próxima</button>
+            </nav>
+
+            <dialog id="historico-detalhe" class="hist-detalhe" aria-label="Detalhes da análise">
+                <button type="button" id="historico-detalhe-fechar"
+                    class="hist-botao hist-detalhe-fechar">Fechar</button>
+                <div id="historico-detalhe-conteudo"></div>
+            </dialog>
+
+        </section>
+
 
         <!-- =================================================
              AUTORA
         ================================================= -->
 
-        <section
-            class="secao secao-autora"
-        >
+        <section class="secao secao-autora">
 
             <p class="eyebrow eyebrow-clara">
                 Desenvolvido por
@@ -1693,23 +1575,13 @@
          ASSISTENTE AMAZÔNIA IA
     ================================================= -->
 
-    <button
-        type="button"
-        id="botao-assistente"
-        class="botao-assistente"
-        aria-label="Abrir Assistente Amazônia IA"
-        aria-expanded="false"
-    >
+    <button type="button" id="botao-assistente" class="botao-assistente" aria-label="Abrir Assistente Amazônia IA"
+        aria-expanded="false">
         💬
     </button>
 
 
-    <section
-        id="assistente"
-        class="assistente"
-        aria-label="Assistente Amazônia IA"
-        hidden
-    >
+    <section id="assistente" class="assistente" aria-label="Assistente Amazônia IA" hidden>
 
         <div class="assistente-cabecalho">
 
@@ -1739,12 +1611,7 @@
             </div>
 
 
-            <button
-                type="button"
-                id="fechar-assistente"
-                class="assistente-fechar"
-                aria-label="Fechar assistente"
-            >
+            <button type="button" id="fechar-assistente" class="assistente-fechar" aria-label="Fechar assistente">
                 ×
             </button>
 
@@ -1753,10 +1620,7 @@
 
         <!-- MENSAGENS -->
 
-        <div
-            id="assistente-mensagens"
-            class="assistente-mensagens"
-        >
+        <div id="assistente-mensagens" class="assistente-mensagens">
 
             <div class="mensagem mensagem-ia">
 
@@ -1784,29 +1648,17 @@
 
             <div class="assistente-sugestoes">
 
-                <button
-                    type="button"
-                    class="sugestao"
-                    data-pergunta="O que é NDVI?"
-                >
+                <button type="button" class="sugestao" data-pergunta="O que é NDVI?">
                     🌿 O que é NDVI?
                 </button>
 
 
-                <button
-                    type="button"
-                    class="sugestao"
-                    data-pergunta="Como o sistema compara as imagens?"
-                >
+                <button type="button" class="sugestao" data-pergunta="Como o sistema compara as imagens?">
                     🛰️ Como funciona?
                 </button>
 
 
-                <button
-                    type="button"
-                    class="sugestao"
-                    data-pergunta="Como interpretar uma mudança significativa?"
-                >
+                <button type="button" class="sugestao" data-pergunta="Como interpretar uma mudança significativa?">
                     🔎 Interpretar resultado
                 </button>
 
@@ -1817,26 +1669,13 @@
 
         <!-- FORMULÁRIO DO CHAT -->
 
-        <form
-            id="form-assistente"
-            class="assistente-form"
-        >
+        <form id="form-assistente" class="assistente-form">
 
-            <input
-                type="text"
-                id="entrada-assistente"
-                placeholder="Pergunte sobre a análise..."
-                autocomplete="off"
-                maxlength="500"
-                required
-            >
+            <input type="text" id="entrada-assistente" placeholder="Pergunte sobre a análise..." autocomplete="off"
+                maxlength="500" required>
 
 
-            <button
-                type="submit"
-                id="enviar-assistente"
-                aria-label="Enviar mensagem"
-            >
+            <button type="submit" id="enviar-assistente" aria-label="Enviar mensagem">
                 ➤
             </button>
 
@@ -1849,21 +1688,21 @@
          RODAPÉ
     ================================================= -->
 
-   <!-- =================================================
+    <!-- =================================================
      RODAPÉ
 ================================================= -->
 
-<footer class="rodape">
+    <footer class="rodape">
 
-    <p>
-        Amazônia IA — tecnologia a serviço da preservação ambiental
-    </p>
+        <p>
+            Amazônia IA — tecnologia a serviço da preservação ambiental
+        </p>
 
-    <p>
-        © 2026 Clara de Aquino Rodrigues
-    </p>
+        <p>
+            © 2026 Clara de Aquino Rodrigues
+        </p>
 
-</footer>
+    </footer>
 
 
     <!-- =================================================
@@ -1877,9 +1716,7 @@
     </script>
 
 
-    <script
-        src="{{ url_for('static', filename='script.js') }}"
-    ></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
 

@@ -1406,6 +1406,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     dadosResultado
                 );
 
+                atualizarResultados(
+                    dadosResultado
+                );
+
+                histCarregar(1);
+
 
                 mostrarMensagem(
                     resultado.mensagem ??
@@ -2011,6 +2017,394 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
     );
+
+    /* =====================================================
+       HISTÓRICO DAS ANÁLISES
+       Lê /historico (paginado) e mostra cartões + detalhes.
+       Cole este bloco dentro do DOMContentLoaded, acima de
+       "INICIALIZAÇÃO". Todos os nomes começam com "hist".
+    ===================================================== */
+
+    const HIST_POR_PAGINA = 6;
+
+    const histLista =
+        document.getElementById("historico-lista");
+
+    const histStatus =
+        document.getElementById("historico-status");
+
+    const histAnterior =
+        document.getElementById("historico-anterior");
+
+    const histProxima =
+        document.getElementById("historico-proxima");
+
+    const histRotuloPagina =
+        document.getElementById("historico-pagina");
+
+    const histDetalhe =
+        document.getElementById("historico-detalhe");
+
+    const histDetalheConteudo =
+        document.getElementById("historico-detalhe-conteudo");
+
+    const histDetalheFechar =
+        document.getElementById("historico-detalhe-fechar");
+
+    let histPaginaAtual = 1;
+
+    // impede que uma resposta antiga sobrescreva uma mais nova
+    let histContadorRequisicao = 0;
+
+
+    function histEl(tag, classe, texto) {
+
+        const elemento =
+            document.createElement(tag);
+
+        if (classe) {
+            elemento.className = classe;
+        }
+
+        if (texto !== undefined && texto !== null) {
+            elemento.textContent = texto;
+        }
+
+        return elemento;
+    }
+
+
+    function histNumero(valor, minimo, maximo) {
+
+        if (valor === null || valor === undefined || valor === "") {
+            return "—";
+        }
+
+        const numero =
+            Number(valor);
+
+        if (!Number.isFinite(numero)) {
+            return "—";
+        }
+
+        return numero.toLocaleString("pt-BR", {
+            minimumFractionDigits: minimo,
+            maximumFractionDigits: maximo
+        });
+    }
+
+
+    function histPercentual(valor) {
+
+        const texto =
+            histNumero(valor, 2, 2);
+
+        return texto === "—"
+            ? texto
+            : `${texto}%`;
+    }
+
+
+    function histImagem(caminho, alt, classe) {
+
+        // só aceita imagens geradas pelo próprio sistema
+        const valido =
+            typeof caminho === "string" &&
+            caminho.startsWith("/static/resultados/");
+
+        if (!valido) {
+            return histEl("div", "hist-sem-imagem", "Imagem indisponível");
+        }
+
+        const imagem =
+            document.createElement("img");
+
+        imagem.src = caminho;
+        imagem.alt = alt;
+        imagem.loading = "lazy";
+
+        if (classe) {
+            imagem.className = classe;
+        }
+
+        return imagem;
+    }
+
+
+    function histLinha(rotulo, valor) {
+
+        const linhaDados =
+            histEl("div", "hist-linha");
+
+        linhaDados.appendChild(histEl("span", "hist-rotulo", rotulo));
+        linhaDados.appendChild(histEl("strong", "hist-valor", valor));
+
+        return linhaDados;
+    }
+
+
+    function histFecharDetalhe() {
+
+        if (!histDetalhe) {
+            return;
+        }
+
+        if (typeof histDetalhe.close === "function") {
+            histDetalhe.close();
+        } else {
+            histDetalhe.removeAttribute("open");
+        }
+    }
+
+
+    function histAbrirDetalhe(a) {
+
+        if (!histDetalhe || !histDetalheConteudo) {
+            return;
+        }
+
+        histDetalheConteudo.replaceChildren();
+
+        histDetalheConteudo.appendChild(
+            histEl("h3", "hist-detalhe-titulo", `Análise ${a.id_analise}`)
+        );
+
+        histDetalheConteudo.appendChild(
+            histEl("p", "hist-data", a.data_analise || "Data não registrada")
+        );
+
+        const galeria =
+            histEl("div", "hist-galeria");
+
+        [
+            ["Imagem anterior", a.imagem_anterior],
+            ["Imagem recente", a.imagem_recente],
+            ["Diferença visual", a.imagem_diferenca],
+            ["Mapa de mudanças", a.imagem_mapa]
+        ].forEach(([titulo, caminho]) => {
+
+            const figura =
+                histEl("figure", "hist-figura");
+
+            figura.appendChild(
+                histImagem(caminho, `${titulo} da análise ${a.id_analise}`)
+            );
+
+            figura.appendChild(histEl("figcaption", null, titulo));
+            galeria.appendChild(figura);
+        });
+
+        histDetalheConteudo.appendChild(galeria);
+
+        const temPixels =
+            a.pixels_alterados != null &&
+            a.total_pixels != null;
+
+        const temLocalizacao =
+            a.latitude != null &&
+            a.longitude != null;
+
+        const limiar =
+            histNumero(a.limiar_mudanca, 0, 2);
+
+        const dados =
+            histEl("div", "hist-dados");
+
+        dados.appendChild(histLinha("Mudança visual", histPercentual(a.percentual_mudanca)));
+        dados.appendChild(histLinha("Intensidade média", histNumero(a.intensidade_media, 2, 2)));
+        dados.appendChild(histLinha("Pixels alterados",
+            temPixels
+                ? `${histNumero(a.pixels_alterados, 0, 0)} de ${histNumero(a.total_pixels, 0, 0)}`
+                : "não registrado"));
+        dados.appendChild(histLinha("Limiar de mudança",
+            limiar === "—" ? "não registrado" : limiar));
+        dados.appendChild(histLinha("Versão do algoritmo",
+            a.versao_algoritmo || "não registrada"));
+        dados.appendChild(histLinha("Região mais alterada",
+            a.regiao_mais_alterada || "—"));
+        dados.appendChild(histLinha("Distribuição",
+            a.tipo_distribuicao
+                ? String(a.tipo_distribuicao).replace(/_/g, " ")
+                : "—"));
+        dados.appendChild(histLinha("Localização do dispositivo",
+            temLocalizacao
+                ? `${histNumero(a.latitude, 5, 5)}, ${histNumero(a.longitude, 5, 5)}`
+                : "não informada"));
+
+        histDetalheConteudo.appendChild(dados);
+
+        if (a.interpretacao) {
+            histDetalheConteudo.appendChild(histEl("p", "hist-texto", a.interpretacao));
+        }
+
+        if (a.conclusao) {
+            histDetalheConteudo.appendChild(histEl("p", "hist-texto", a.conclusao));
+        }
+
+        histDetalheConteudo.appendChild(
+            histEl("p", "hist-aviso",
+                "Uma diferença visual não confirma, por si só, que ocorreu desmatamento.")
+        );
+
+        if (typeof histDetalhe.showModal === "function") {
+            histDetalhe.showModal();
+        } else {
+            histDetalhe.setAttribute("open", "");
+        }
+    }
+
+
+    function histCriarCartao(a) {
+
+        const cartao =
+            histEl("article", "hist-cartao");
+
+        cartao.appendChild(
+            histImagem(
+                a.imagem_mapa,
+                `Mapa de mudanças da análise ${a.id_analise}`,
+                "hist-miniatura"
+            )
+        );
+
+        const corpo =
+            histEl("div", "hist-cartao-corpo");
+
+        corpo.appendChild(histEl("p", "hist-data", a.data_analise || "Data não registrada"));
+        corpo.appendChild(histEl("p", "hist-percentual", histPercentual(a.percentual_mudanca)));
+        corpo.appendChild(histEl("p", "hist-classificacao", a.classificacao || "Sem classificação"));
+
+        const botao =
+            histEl("button", "hist-botao", "Ver detalhes");
+
+        botao.type = "button";
+        botao.addEventListener("click", () => histAbrirDetalhe(a));
+
+        corpo.appendChild(botao);
+        cartao.appendChild(corpo);
+
+        return cartao;
+    }
+
+
+    function histRenderizar(dados) {
+
+        histLista.replaceChildren();
+
+        (dados.analises || []).forEach(
+            a => histLista.appendChild(histCriarCartao(a))
+        );
+
+        histPaginaAtual = dados.pagina;
+
+        const totalPaginas =
+            Math.max(1, Math.ceil(dados.total / dados.por_pagina));
+
+        histStatus.textContent =
+            dados.total === 0
+                ? "Nenhuma análise registrada ainda."
+                : `${dados.total} ${dados.total === 1 ? "análise registrada" : "análises registradas"}.`;
+
+        histRotuloPagina.textContent =
+            `Página ${histPaginaAtual} de ${totalPaginas}`;
+
+        histAnterior.disabled = histPaginaAtual <= 1;
+        histProxima.disabled = histPaginaAtual >= totalPaginas;
+    }
+
+
+    async function histCarregar(pagina) {
+
+        if (
+            !histLista || !histStatus || !histAnterior ||
+            !histProxima || !histRotuloPagina
+        ) {
+            return;
+        }
+
+        const requisicao =
+            ++histContadorRequisicao;
+
+        histStatus.textContent =
+            "Carregando histórico...";
+
+        try {
+
+            const resposta =
+                await fetch(
+                    `/historico?pagina=${pagina}&por_pagina=${HIST_POR_PAGINA}`,
+                    { headers: { Accept: "application/json" } }
+                );
+
+            if (!resposta.ok) {
+                throw new Error(`HTTP ${resposta.status}`);
+            }
+
+            const dados =
+                await resposta.json();
+
+            if (requisicao !== histContadorRequisicao) {
+                return;
+            }
+
+            if (!dados.sucesso) {
+                throw new Error("Resposta sem sucesso");
+            }
+
+            // a página pedida deixou de existir: volta para a primeira
+            if ((dados.analises || []).length === 0 && dados.total > 0 && pagina > 1) {
+                histCarregar(1);
+                return;
+            }
+
+            histRenderizar(dados);
+
+        } catch (erro) {
+
+            if (requisicao !== histContadorRequisicao) {
+                return;
+            }
+
+            console.error("Erro ao carregar o histórico:", erro);
+
+            histLista.replaceChildren();
+
+            histStatus.textContent =
+                "Não foi possível carregar o histórico. Tente novamente.";
+
+            histAnterior.disabled = true;
+            histProxima.disabled = true;
+        }
+    }
+
+
+    histAnterior?.addEventListener(
+        "click",
+        () => histCarregar(histPaginaAtual - 1)
+    );
+
+    histProxima?.addEventListener(
+        "click",
+        () => histCarregar(histPaginaAtual + 1)
+    );
+
+    histDetalheFechar?.addEventListener(
+        "click",
+        histFecharDetalhe
+    );
+
+    histDetalhe?.addEventListener(
+        "click",
+        evento => {
+
+            // clique fora do conteúdo fecha a janela
+            if (evento.target === histDetalhe) {
+                histFecharDetalhe();
+            }
+        }
+    );
+
+    histCarregar(1);
 
 
     /* =====================================================

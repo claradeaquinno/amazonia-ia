@@ -2759,3 +2759,261 @@ input:focus-visible {
         font-size: 1rem;
     }
 }
+
+/* =========================================================
+   HISTÓRICO DAS ANÁLISES
+   Cole no FINAL do style.css. Usa as variáveis e o visual
+   dos cartões que o site já tem. Classes com prefixo hist-.
+========================================================= */
+
+.hist-status {
+    margin: 0 0 1.5em;
+
+    color: var(--ink-suave);
+    font-family: var(--fonte-dado);
+    font-size: 0.75rem;
+}
+
+.hist-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25em;
+}
+
+.hist-cartao {
+    display: flex;
+    flex-direction: column;
+
+    background: #fff;
+    border: 1px solid #ddd4bc;
+    border-radius: var(--raio);
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.hist-cartao:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(22, 33, 26, 0.08);
+}
+
+.hist-miniatura,
+.hist-sem-imagem {
+    width: 100%;
+    height: 140px;
+}
+
+.hist-miniatura {
+    object-fit: cover;
+    background: var(--panel);
+}
+
+.hist-sem-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #faf8f2;
+    color: var(--ink-suave);
+    font-family: var(--fonte-dado);
+    font-size: 0.72rem;
+}
+
+.hist-cartao-corpo {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+
+    padding: 1.25em;
+}
+
+.hist-data {
+    margin: 0;
+
+    color: var(--ink-suave);
+    font-family: var(--fonte-dado);
+    font-size: 0.72rem;
+}
+
+.hist-percentual {
+    margin: 0;
+
+    font-family: var(--fonte-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.hist-classificacao {
+    margin: 0 0 0.9em;
+
+    color: var(--ink-suave);
+    font-size: 0.85rem;
+}
+
+.hist-botao {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0.6em 1.2em;
+
+    background: var(--deep);
+    color: var(--creme);
+
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.hist-botao:hover:not(:disabled) {
+    background: #20362a;
+    transform: translateY(-2px);
+}
+
+.hist-botao:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.hist-paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25em;
+
+    margin-top: 2em;
+}
+
+.hist-paginacao span {
+    color: var(--ink-suave);
+    font-family: var(--fonte-dado);
+    font-size: 0.75rem;
+}
+
+
+/* ---------- janela de detalhes ---------- */
+
+.hist-detalhe {
+    width: min(920px, 94vw);
+    max-height: 90vh;
+    overflow: auto;
+
+    padding: clamp(1.25em, 4vw, 2em);
+
+    background: var(--creme);
+    color: var(--ink);
+
+    border: 1px solid #ddd4bc;
+    border-radius: 20px;
+}
+
+.hist-detalhe::backdrop {
+    background: rgba(10, 19, 15, 0.7);
+}
+
+.hist-detalhe-fechar {
+    float: right;
+    margin-top: 0;
+}
+
+.hist-detalhe-titulo {
+    font-size: 1.3rem;
+    margin-bottom: 0.3em;
+}
+
+.hist-galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1em;
+
+    margin: 1.25em 0;
+}
+
+.hist-figura {
+    margin: 0;
+
+    background: #fff;
+    border: 1px solid #ddd4bc;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.hist-figura img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--panel);
+}
+
+.hist-figura figcaption {
+    padding: 0.6em 1em;
+
+    color: var(--ink-suave);
+    font-size: 0.8rem;
+}
+
+.hist-dados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0 2em;
+
+    margin-bottom: 1.25em;
+}
+
+.hist-linha {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+
+    padding: 0.6em 0;
+    border-bottom: 1px solid #ddd4bc;
+
+    font-size: 0.85rem;
+}
+
+.hist-rotulo {
+    color: var(--ink-suave);
+}
+
+.hist-valor {
+    text-align: right;
+    font-family: var(--fonte-dado);
+    font-size: 0.8rem;
+}
+
+.hist-texto {
+    color: var(--ink-suave);
+    font-size: 0.92rem;
+    max-width: 75ch;
+}
+
+.hist-aviso {
+    margin: 1.25em 0 0;
+    padding: 1em 1.2em;
+
+    background: #fbf1e2;
+    border-left: 4px solid var(--ndvi-baixo);
+    border-radius: 8px;
+
+    color: var(--ink-suave);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+    .hist-galeria {
+        grid-template-columns: 1fr;
+    }
+}
