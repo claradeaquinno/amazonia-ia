@@ -1,6 +1,23 @@
+# ambientes virtuais
 .venv/
 venv/
 env/
+
+# Python
 __pycache__/
 *.pyc
+
+# segredos
+.env
+.env.*
+!.env.example
+
+# banco local e auxiliares do SQLite
 database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+
+# testes e saídas locais
+teste_hls/
+saida_*.txt
