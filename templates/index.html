@@ -25,6 +25,9 @@
     <!-- CSS -->
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mapa.css') }}">
 
 </head>
 
@@ -368,7 +371,24 @@
 
             </div>
 
-
+            <section id="mapa-captura" class="mc-secao">
+                <h2>Capturar imagens de satélite</h2>
+                <p>Escolha uma área na Amazônia e duas datas. O sistema busca imagens Sentinel-2 (NASA GIBS) e escolhe,
+                    perto de cada data, um dia com pouca nuvem.</p>
+                <div class="mc-controles">
+                    <button type="button" id="mc-btn-area">Selecionar área</button>
+                    <label>Data anterior <input type="date" id="mc-data-antes"></label>
+                    <label>Data recente <input type="date" id="mc-data-depois"></label>
+                    <button type="button" id="mc-btn-capturar">Capturar imagens</button>
+                </div>
+                <div id="mc-mapa" class="mc-mapa" role="application" aria-label="Mapa da Amazônia"></div>
+                <p id="mc-info"></p>
+                <p id="mc-status" role="status" aria-live="polite"></p>
+                <div id="mc-preview" class="mc-preview"></div>
+                <button type="button" id="mc-btn-usar" disabled>Usar estas imagens</button>
+                <p class="mc-aviso">A comparação é visual. A estimativa de nuvem é aproximada e não detecta névoa ou
+                    fumaça fina. O resultado não confirma desmatamento.</p>
+            </section>
             <!-- FORMULÁRIO -->
 
             <form id="form-analise" class="form-analise" enctype="multipart/form-data">
@@ -1697,6 +1717,9 @@
         <p>
             Amazônia IA — tecnologia a serviço da preservação ambiental
         </p>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+        <script src="{{ url_for('static', filename='mapa.js') }}"></script>
 
         <p>
             © 2026 Clara de Aquino Rodrigues

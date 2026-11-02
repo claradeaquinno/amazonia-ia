@@ -1335,7 +1335,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     arquivoNovo
                 );
 
-                const localizacao = await obterLocalizacao();
+                const veioDoMapa =
+                    window.localizacaoMapa &&
+                    arquivoAntigo.name.startsWith("satelite_") &&
+                    arquivoNovo.name.startsWith("satelite_");
+
+                const localizacao = veioDoMapa
+                    ? window.localizacaoMapa
+                    : await obterLocalizacao();
 
                 if (localizacao) {
                     dados.append("latitude", localizacao.latitude);

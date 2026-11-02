@@ -1,0 +1,8 @@
+.mc-secao { margin: 1.5rem 0; }
+.mc-controles { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: .75rem 0; }
+.mc-mapa { height: 420px; width: 100%; border: 1px solid rgba(128, 128, 128, .4); border-radius: 8px; }
+.leaflet-container.mc-selecionando { cursor: crosshair !important; }
+.mc-preview { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.mc-preview img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.mc-preview figcaption, #mc-info, #mc-status, .mc-aviso { font-size: .9rem; }
+.mc-erro { color: #c62828; }
