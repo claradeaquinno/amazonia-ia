@@ -10,7 +10,16 @@ from PIL import Image, ImageEnhance, UnidentifiedImageError
 from flask import Flask, render_template, request, jsonify
 from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
+import json
+import hashlib
+import threading
+from buscar_satelite import buscar_imagem_satelite, validar_bbox
 
+# Capturas de satélite (cache em disco, expira em 24 h)
+CAPTURAS_DIR = Path(__file__).resolve().parent / "static" / "capturas"
+CAPTURAS_DIR.mkdir(parents=True, exist_ok=True)
+CAPTURAS_VALIDADE_S = 24 * 3600
+capturas_simultaneas = threading.BoundedSemaphore(2)
 # ========================
 # CONFIGURAÇÃO DAS PASTAS
 # ========================
@@ -1208,6 +1217,78 @@ def analisar():
                     caminho.unlink()
             except Exception:
                 pass
+def limpar_capturas_antigas():
+    limite = time.time() - CAPTURAS_VALIDADE_S
+    for arquivo in CAPTURAS_DIR.iterdir():
+        try:
+            if arquivo.is_file() and arquivo.stat().st_mtime < limite:
+                arquivo.unlink()
+        except OSError:
+            pass
+
+
+@app.route("/capturar", methods=["POST"])
+def capturar():
+    dados = request.get_json(silent=True)
+    if not isinstance(dados, dict):
+        return jsonify({"sucesso": False, "mensagem": "Envie um JSON com bbox e data."}), 400
+
+    data_alvo = dados.get("data")
+    if not isinstance(data_alvo, str) or len(data_alvo) != 10:
+        return jsonify({"sucesso": False, "mensagem": "Data inválida (use AAAA-MM-DD)."}), 400
+    try:
+        datetime.strptime(data_alvo, "%Y-%m-%d")
+    except ValueError:
+        return jsonify({"sucesso": False, "mensagem": "Data inválida (use AAAA-MM-DD)."}), 400
+
+    bbox_entrada = dados.get("bbox")
+    if not isinstance(bbox_entrada, list) or len(bbox_entrada) != 4:
+        return jsonify({"sucesso": False, "mensagem": "bbox inválido."}), 400
+    try:
+        bbox, _, _ = validar_bbox(bbox_entrada)
+    except ValueError as erro:
+        return jsonify({"sucesso": False, "mensagem": str(erro)}), 400
+    bbox = tuple(round(v, 3) for v in bbox)  # ~100 m: melhora o acerto do cache
+
+    chave = hashlib.sha256(f"{bbox}|{data_alvo}".encode("utf-8")).hexdigest()[:16]
+    caminho_png = CAPTURAS_DIR / f"{chave}.png"
+    caminho_meta = CAPTURAS_DIR / f"{chave}.json"
+
+    if caminho_png.exists() and caminho_meta.exists():
+        try:
+            meta = json.loads(caminho_meta.read_text(encoding="utf-8"))
+            return jsonify({"sucesso": True, "cache": True, **meta})
+        except (OSError, ValueError):
+            pass  # cache corrompido: refaz abaixo
+
+    if not capturas_simultaneas.acquire(blocking=False):
+        return jsonify({"sucesso": False, "mensagem": "Servidor ocupado, tente novamente em instantes."}), 429
+    try:
+        limpar_capturas_antigas()
+        imagem, data_usada, nuvem = buscar_imagem_satelite(bbox, data_alvo)
+        imagem.save(caminho_png)
+        meta = {
+            "url": f"/static/capturas/{chave}.png",
+            "data_pedida": data_alvo,
+            "data_usada": data_usada,
+            "nuvem": round(float(nuvem), 3),
+            "largura": imagem.size[0],
+            "altura": imagem.size[1],
+            "bbox": list(bbox),
+        }
+        caminho_meta.write_text(json.dumps(meta), encoding="utf-8")
+        return jsonify({"sucesso": True, "cache": False, **meta})
+    except ValueError as erro:
+        return jsonify({"sucesso": False, "mensagem": str(erro)}), 400
+    except LookupError as erro:
+        return jsonify({"sucesso": False, "mensagem": str(erro)}), 404
+    except requests.RequestException:
+        return jsonify({"sucesso": False, "mensagem": "Serviço de imagens de satélite indisponível. Tente novamente."}), 502
+    except Exception as erro:
+        print("ERRO NA ROTA /CAPTURAR:", type(erro).__name__, str(erro))
+        return jsonify({"sucesso": False, "mensagem": "Erro interno ao capturar a imagem."}), 500
+    finally:
+        capturas_simultaneas.release()
 
 @app.route("/historico", methods=["GET"])
 def historico():
