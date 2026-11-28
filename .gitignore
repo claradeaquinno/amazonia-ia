@@ -24,3 +24,12 @@ teste_hls/
 saida_*.txt
 # Dados
 dados/ 
+
+dados/prodes/
+dados/prodes_ro/
+dados/wf_cache/
+
+# backups locais e config do editor
+*.bak
+*.bak[0-9]*
+.vscode/
