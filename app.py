@@ -180,6 +180,28 @@ def criar_banco():
                     f"{nome_coluna} ({tipo_coluna})"
                 )
 
+                    # -------------------------------------------------
+        # 5. Tabela de previsões (uma linha por modelo por análise)
+        # -------------------------------------------------
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS previsoes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            analise_id INTEGER NOT NULL REFERENCES analises(id),
+            modelo TEXT NOT NULL,
+            versao_modelo TEXT NOT NULL,
+            horizonte_meses INTEGER NOT NULL,
+            risco REAL NOT NULL,
+            explicacao_json TEXT,
+            criado_em TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+        """)
+
+        cursor.execute("""
+        CREATE INDEX IF NOT EXISTS idx_prev_analise
+        ON previsoes(analise_id)
+        """)
+
+
         conexao.commit()
 
     except Exception:
