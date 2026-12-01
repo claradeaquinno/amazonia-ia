@@ -33,3 +33,12 @@ dados/wf_cache/
 *.bak
 *.bak[0-9]*
 .vscode/
+dados/amazonia/
+
+# artefatos de modelo (pesos, scaler) e previsoes geradas: regerar com
+# salvar_modelo_mlp.py / salvar_modelos_extra.py e risco_amazonia.py
+modelos/**/*.pt
+modelos/**/*.npz
+modelos/**/pesos_legiveis.json
+previsoes/
+*.bak-*
