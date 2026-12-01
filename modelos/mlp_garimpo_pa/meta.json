@@ -1,0 +1,40 @@
+{
+  "evento": "garimpo_pa",
+  "features": [
+    "area_1m",
+    "area_3m",
+    "area_6m",
+    "area_12m",
+    "meses_com_alerta_12m",
+    "meses_desde_ultimo",
+    "mes_sen",
+    "mes_cos",
+    "viz1_area_6m",
+    "viz1_area_12m",
+    "viz1_celulas_ativas_12m",
+    "viz2_area_12m",
+    "n_vizinhos"
+  ],
+  "colunas_log1p": [
+    "area_1m",
+    "area_3m",
+    "area_6m",
+    "area_12m",
+    "viz1_area_6m",
+    "viz1_area_12m",
+    "viz2_area_12m"
+  ],
+  "arquitetura": "13 -> 64 -> 32 -> 1 (ReLU, dropout 0,1; saida em logit, aplicar sigmoid)",
+  "parametros_por_semente": 3009,
+  "sementes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epocas_max": 25,
+  "alvo": "mineracao >= 0,10 km2 nos 6 meses seguintes (treinado e testado no PA)",
+  "grade": "albers-nacional-5km-v1",
+  "treino": "mes_ref ate 2021-12 (particao 'treino')"
+}
