@@ -3335,6 +3335,7 @@ input:focus-visible {
 
     </style>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='previsoes.css') }}">
 </head>
 
 
@@ -4914,6 +4915,40 @@ input:focus-visible {
 
 
 
+            <section id="previsoes" class="secao secao-clara">
+
+            <p class="eyebrow eyebrow-clara">Previsões dos modelos</p>
+
+            <h2 class="titulo-secao">Risco para os próximos 6 meses</h2>
+
+            <p class="texto-introducao">
+                Marque uma área no mapa para ver o risco estimado de desmatamento, garimpo e queimadas
+                nas células de 5 km. Os níveis comparam cada célula com as outras do mesmo estado no mesmo
+                mês: não são probabilidades. Leia o aviso de cada evento: o desempenho foi medido só onde
+                está indicado, e o resto é extrapolação.
+            </p>
+
+            <p id="prev-meta" class="prev-meta" aria-live="polite"></p>
+
+            <div class="prev-controles">
+                <button type="button" id="prev-btn-area" class="hist-botao">Marcar área</button>
+                <button type="button" id="prev-btn-visivel" class="hist-botao">Usar a área visível do mapa</button>
+                <button type="button" id="prev-btn-calcular" class="hist-botao" disabled>Ver previsões</button>
+            </div>
+
+            <p id="prev-status" class="hist-status" aria-live="polite"></p>
+
+            <div id="prev-mapa" class="prev-mapa"></div>
+
+            <div id="prev-resultados" class="prev-resultados"></div>
+
+            <p class="prev-rodape">
+                Os modelos estimam onde os alertas do DETER tendem a ocorrer; não confirmam desmatamento,
+                garimpo ou queimada, e a precisão dos alertas é baixa mesmo onde o modelo foi validado.
+            </p>
+
+        </section>
+
     </main>
 
 
@@ -5067,6 +5102,7 @@ input:focus-visible {
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
         <script src="{{ url_for('static', filename='mapa.js') }}"></script>
+        <script src="{{ url_for('static', filename='previsoes.js') }}"></script>
 
     <p class="rodape-autoria">
         Desenvolvido por <strong>Clara de Aquino Rodrigues</strong>

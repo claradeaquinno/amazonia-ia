@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 import json
 import hashlib
 import threading
-from buscar_satelite import buscar_imagem_satelite, validar_bbox
+from buscar_satelite import AMAZONIA, buscar_imagem_satelite, validar_bbox
 
 # Capturas de satélite (cache em disco, expira em 24 h)
 CAPTURAS_DIR = Path(__file__).resolve().parent / "static" / "capturas"
@@ -1345,6 +1345,102 @@ def historico():
     except Exception as erro:
         print("ERRO AO BUSCAR HISTÓRICO:", str(erro))
         return jsonify({"sucesso": False, "mensagem": "Erro ao carregar o histórico."}), 500
+
+# ========================
+# PREVISÕES DOS MODELOS (risco por célula de 5 km, calculado offline)
+# ========================
+PREVISOES_DIR = BASE_DIR / "previsoes"
+RISCO_ARQUIVO = PREVISOES_DIR / "risco_atual.npz"
+AVISOS_ARQUIVO = PREVISOES_DIR / "avisos.json"
+EVENTOS_PREVISAO = ("desmatamento", "garimpo", "queimadas")
+PREVISOES_MAX_CELULAS = 1000  # células devolvidas por evento (as de maior risco)
+_risco_cache = None
+_trava_risco = threading.Lock()
+
+
+def carregar_risco():
+    """Lê o arquivo de risco uma vez (reinicie o app se ele for regerado); None se ainda não existe."""
+    global _risco_cache
+    if _risco_cache is not None:
+        return _risco_cache
+    with _trava_risco:
+        if _risco_cache is None and RISCO_ARQUIVO.exists():
+            with np.load(RISCO_ARQUIVO) as z:
+                arrays = {k: z[k] for k in z.files}
+            meta = {}
+            if AVISOS_ARQUIVO.exists():
+                meta = json.loads(AVISOS_ARQUIVO.read_text(encoding="utf-8"))
+            _risco_cache = (arrays, meta)
+    return _risco_cache
+
+
+@app.route("/previsoes", methods=["POST"])
+def previsoes():
+    dados = request.get_json(silent=True)
+    if not isinstance(dados, dict):
+        return jsonify({"sucesso": False, "mensagem": "Envie um JSON com bbox."}), 400
+    bbox_entrada = dados.get("bbox")
+    if not isinstance(bbox_entrada, list) or len(bbox_entrada) != 4:
+        return jsonify({"sucesso": False, "mensagem": "bbox inválido."}), 400
+    try:
+        sul, oeste, norte, leste = (float(v) for v in bbox_entrada)
+    except (TypeError, ValueError):
+        return jsonify({"sucesso": False, "mensagem": "bbox inválido."}), 400
+    if not np.isfinite([sul, oeste, norte, leste]).all() or sul >= norte or oeste >= leste:
+        return jsonify({"sucesso": False, "mensagem": "bbox inválido."}), 400
+    limite = AMAZONIA
+    if sul < limite[0] or oeste < limite[1] or norte > limite[2] or leste > limite[3]:
+        return jsonify({"sucesso": False, "mensagem": "Área fora da Amazônia."}), 400
+
+    carregado = carregar_risco()
+    if carregado is None:
+        return jsonify({"sucesso": False, "mensagem": "As previsões ainda não foram geradas."}), 503
+    risco, meta = carregado
+    try:
+        lat, lon = risco["lat"], risco["lon"]
+        idx = np.nonzero((lat >= sul) & (lat <= norte) & (lon >= oeste) & (lon <= leste))[0]
+        saida = {
+            "sucesso": True,
+            "meta": {k: meta.get(k) for k in ("mes_ref", "janela", "gerado_em", "demo", "nota", "niveis")},
+            "area": {"celulas": int(idx.size)},
+            "eventos": {},
+        }
+        if idx.size == 0:
+            saida["mensagem"] = "Nenhuma célula do bioma Amazônia nesta área (o DETER só cobre o bioma)."
+            return jsonify(saida)
+        nomes_uf = risco["ufs"]
+        ufs_na_area = sorted({str(nomes_uf[c]) for c in np.unique(risco["uf"][idx])})
+        for ev in EVENTOS_PREVISAO:
+            nivel = risco[f"nivel_{ev}"][idx]
+            pct = risco[f"pct_{ev}"][idx]
+            calculado = nivel != 255
+            avisos_ev = (meta.get("avisos") or {}).get(ev, {})
+            avisos = []
+            for uf in ufs_na_area:
+                if uf in avisos_ev:
+                    avisos.append({"uf": uf, **avisos_ev[uf]})
+                else:
+                    avisos.append({"uf": uf, "rotulo": "sem_avaliacao",
+                                   "texto": "Sem avaliação do modelo neste estado."})
+            item = {
+                "calculado": bool(calculado.any()),
+                "contagem": {"estrito": int((nivel == 2).sum()), "amplo": int((nivel == 1).sum()),
+                             "abaixo": int((nivel == 0).sum()), "sem_calculo": int((~calculado).sum())},
+                "avisos": avisos,
+                "celulas": [],
+            }
+            destaque = np.nonzero((nivel >= 1) & (nivel <= 2))[0]
+            destaque = destaque[np.argsort(-pct[destaque].astype(np.int16), kind="stable")]
+            if destaque.size > PREVISOES_MAX_CELULAS:
+                destaque = destaque[:PREVISOES_MAX_CELULAS]
+                item["truncado"] = True
+            item["celulas"] = [[round(float(lat[idx[j]]), 3), round(float(lon[idx[j]]), 3),
+                                int(nivel[j]), int(pct[j])] for j in destaque]
+            saida["eventos"][ev] = item
+        return jsonify(saida)
+    except Exception as erro:
+        print("ERRO NA ROTA /PREVISOES:", type(erro).__name__, str(erro))
+        return jsonify({"sucesso": False, "mensagem": "Erro interno ao consultar as previsões."}), 500
 
 # ========================
 # ASSISTENTE GEMINI
