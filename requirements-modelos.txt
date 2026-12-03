@@ -1,0 +1,14 @@
+# Para treinar os modelos e gerar as previsoes (o app sozinho so precisa do requirements.txt)
+-r requirements.txt
+geobr==2.1.1
+geopandas==1.2.0
+lightgbm==4.7.0
+pandas==3.1.1
+pyarrow==26.0.1
+pyogrio==0.13.0
+pyproj==3.8.0
+scikit-learn==1.9.1
+scipy==1.18.1
+shapely==2.2.0
+torch==2.15.0
+# captum: opcional, so para modelos/mlp.py
