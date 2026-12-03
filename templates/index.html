@@ -4915,37 +4915,30 @@ input:focus-visible {
 
 
 
-            <section id="previsoes" class="secao secao-clara">
+            <section id="previsoes" class="secao secao-clara prev-secao">
 
-            <p class="eyebrow eyebrow-clara">Previsões dos modelos</p>
-
-            <h2 class="titulo-secao">Risco para os próximos 6 meses</h2>
-
-            <p class="texto-introducao">
-                Marque uma área no mapa para ver o risco estimado de desmatamento, garimpo e queimadas
-                nas células de 5 km. Os níveis comparam cada célula com as outras do mesmo estado no mesmo
-                mês: não são probabilidades. Leia o aviso de cada evento: o desempenho foi medido só onde
-                está indicado, e o resto é extrapolação.
-            </p>
-
-            <p id="prev-meta" class="prev-meta" aria-live="polite"></p>
-
-            <div class="prev-controles">
-                <button type="button" id="prev-btn-area" class="hist-botao">Marcar área</button>
-                <button type="button" id="prev-btn-visivel" class="hist-botao">Usar a área visível do mapa</button>
-                <button type="button" id="prev-btn-calcular" class="hist-botao" disabled>Ver previsões</button>
+            <div class="prev-cabecalho">
+                <p class="prev-sobretitulo">Previsões</p>
+                <h2 class="prev-titulo">O que esperar nos próximos 6 meses</h2>
+                <p class="prev-subtitulo">
+                    Marque uma área da Amazônia brasileira e veja onde desmatamento, garimpo e queimadas
+                    têm mais chance de aparecer nos alertas do DETER.
+                </p>
             </div>
 
-            <p id="prev-status" class="hist-status" aria-live="polite"></p>
+            <div class="prev-controles">
+                <button type="button" id="prev-btn-area" class="prev-btn">Marcar área</button>
+                <button type="button" id="prev-btn-visivel" class="prev-btn">Usar a área visível</button>
+                <button type="button" id="prev-btn-calcular" class="prev-btn prev-btn-primario" disabled>Ver previsões</button>
+            </div>
+
+            <p id="prev-status" class="prev-status" aria-live="polite"></p>
 
             <div id="prev-mapa" class="prev-mapa"></div>
 
-            <div id="prev-resultados" class="prev-resultados"></div>
+            <div id="prev-resultados" class="prev-resultados" aria-live="polite"></div>
 
-            <p class="prev-rodape">
-                Os modelos estimam onde os alertas do DETER tendem a ocorrer; não confirmam desmatamento,
-                garimpo ou queimada, e a precisão dos alertas é baixa mesmo onde o modelo foi validado.
-            </p>
+            <p id="prev-meta" class="prev-meta"></p>
 
         </section>
 
