@@ -1,0 +1,942 @@
+{
+ "mes_ref": "2026-10",
+ "janela": "nov/2026 a abr/2027",
+ "gerado_em": "2026-12-03",
+ "demo": false,
+ "nota": "Modelos treinados em RO (desmatamento e queimadas) e no PA (garimpo) e aplicados aos demais estados sem retreino; leia o aviso de cada estado.",
+ "niveis": {
+  "2": "alerta estrito: 0,5% das células do estado com maior risco no mês",
+  "1": "alerta amplo: 5% das células do estado com maior risco no mês"
+ },
+ "modelos": {
+  "mlp": "MLP (rede neural)",
+  "lgbm": "LightGBM",
+  "pers": "Persistência (referência, sem IA)"
+ },
+ "avisos": {
+  "desmatamento": {
+   "AC": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 31% dos eventos e 30.0% dos alertas acertam; no estrito (0,5%): 47.5% e 5% dos eventos. 8667 linhas positivas.",
+     "taxa_teste": 4.896,
+     "taxa_com_historico": 19.013,
+     "taxa_sem_historico": 2.076,
+     "prec_estrito": 47.5,
+     "prec_amplo": 30.0,
+     "recall_amplo": 30.6,
+     "recall_persistencia": 30.6,
+     "linhas_positivas": 8667
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 32% dos eventos (persistência: 31%) e 30.9% dos alertas acertam; no estrito (0,5%): 50.8% de acerto e 5% dos eventos. Não supera a persistência. 8667 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 4.896,
+     "prec_estrito": 50.8,
+     "prec_amplo": 30.9,
+     "recall_amplo": 31.6,
+     "recall_persistencia": 30.6,
+     "linhas_positivas": 8667
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 32% dos eventos (persistência: 31%) e 31.0% dos alertas acertam; no estrito (0,5%): 51.0% de acerto e 5% dos eventos. Não supera a persistência. 8667 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 4.896,
+     "prec_estrito": 51.0,
+     "prec_amplo": 31.0,
+     "recall_amplo": 31.6,
+     "recall_persistencia": 30.6,
+     "linhas_positivas": 8667
+    }
+   },
+   "AM": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 63% dos eventos e 12.1% dos alertas acertam; no estrito (0,5%): 37.3% e 20% dos eventos. 16084 linhas positivas.",
+     "taxa_teste": 0.956,
+     "taxa_com_historico": 20.54,
+     "taxa_sem_historico": 0.367,
+     "prec_estrito": 37.3,
+     "prec_amplo": 12.1,
+     "recall_amplo": 63.5,
+     "recall_persistencia": 63.5,
+     "linhas_positivas": 16084
+    },
+    "mlp": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 80% dos eventos (persistência: 63%) e 15.4% dos alertas acertam; no estrito (0,5%): 40.3% de acerto e 21% dos eventos. Supera a persistência. 16084 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 0.956,
+     "prec_estrito": 40.3,
+     "prec_amplo": 15.4,
+     "recall_amplo": 80.5,
+     "recall_persistencia": 63.5,
+     "linhas_positivas": 16084
+    },
+    "lgbm": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 80% dos eventos (persistência: 63%) e 15.4% dos alertas acertam; no estrito (0,5%): 40.4% de acerto e 21% dos eventos. Supera a persistência. 16084 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 0.956,
+     "prec_estrito": 40.4,
+     "prec_amplo": 15.4,
+     "recall_amplo": 80.3,
+     "recall_persistencia": 63.5,
+     "linhas_positivas": 16084
+    }
+   },
+   "AP": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 51% dos eventos e 2.7% dos alertas acertam; no estrito (0,5%): 20.0% e 38% dos eventos. 401 linhas positivas.",
+     "taxa_teste": 0.261,
+     "taxa_com_historico": 10.89,
+     "taxa_sem_historico": 0.134,
+     "prec_estrito": 20.0,
+     "prec_amplo": 2.7,
+     "recall_amplo": 51.1,
+     "recall_persistencia": 51.1,
+     "linhas_positivas": 401
+    },
+    "mlp": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 71% dos eventos (persistência: 51%) e 3.7% dos alertas acertam; no estrito (0,5%): 22.9% de acerto e 43% dos eventos. Supera a persistência. 401 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 0.261,
+     "prec_estrito": 22.9,
+     "prec_amplo": 3.7,
+     "recall_amplo": 71.3,
+     "recall_persistencia": 51.1,
+     "linhas_positivas": 401
+    },
+    "lgbm": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 71% dos eventos (persistência: 51%) e 3.7% dos alertas acertam; no estrito (0,5%): 22.0% de acerto e 41% dos eventos. Supera a persistência. 401 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 0.261,
+     "prec_estrito": 22.0,
+     "prec_amplo": 3.7,
+     "recall_amplo": 71.4,
+     "recall_persistencia": 51.1,
+     "linhas_positivas": 401
+    }
+   },
+   "MA": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 50% dos eventos e 19.4% dos alertas acertam; no estrito (0,5%): 36.7% e 9% dos eventos. 2341 linhas positivas.",
+     "taxa_teste": 1.932,
+     "taxa_com_historico": 17.458,
+     "taxa_sem_historico": 0.865,
+     "prec_estrito": 36.7,
+     "prec_amplo": 19.4,
+     "recall_amplo": 50.0,
+     "recall_persistencia": 50.0,
+     "linhas_positivas": 2341
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 53% dos eventos (persistência: 50%) e 20.7% dos alertas acertam; no estrito (0,5%): 42.3% de acerto e 11% dos eventos. Não supera a persistência. 2341 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 1.932,
+     "prec_estrito": 42.3,
+     "prec_amplo": 20.7,
+     "recall_amplo": 53.4,
+     "recall_persistencia": 50.0,
+     "linhas_positivas": 2341
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 53% dos eventos (persistência: 50%) e 20.6% dos alertas acertam; no estrito (0,5%): 40.4% de acerto e 10% dos eventos. Não supera a persistência. 2341 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 1.932,
+     "prec_estrito": 40.4,
+     "prec_amplo": 20.6,
+     "recall_amplo": 53.3,
+     "recall_persistencia": 50.0,
+     "linhas_positivas": 2341
+    }
+   },
+   "MT": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 37% dos eventos e 20.5% dos alertas acertam; no estrito (0,5%): 26.9% e 5% dos eventos. 15190 linhas positivas.",
+     "taxa_teste": 2.749,
+     "taxa_com_historico": 16.564,
+     "taxa_sem_historico": 1.642,
+     "prec_estrito": 26.9,
+     "prec_amplo": 20.5,
+     "recall_amplo": 37.3,
+     "recall_persistencia": 37.3,
+     "linhas_positivas": 15190
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 38% dos eventos (persistência: 37%) e 21.1% dos alertas acertam; no estrito (0,5%): 40.8% de acerto e 7% dos eventos. Não supera a persistência. 15190 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 2.749,
+     "prec_estrito": 40.8,
+     "prec_amplo": 21.1,
+     "recall_amplo": 38.3,
+     "recall_persistencia": 37.3,
+     "linhas_positivas": 15190
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 38% dos eventos (persistência: 37%) e 21.0% dos alertas acertam; no estrito (0,5%): 39.6% de acerto e 7% dos eventos. Não supera a persistência. 15190 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 2.749,
+     "prec_estrito": 39.6,
+     "prec_amplo": 21.0,
+     "recall_amplo": 38.1,
+     "recall_persistencia": 37.3,
+     "linhas_positivas": 15190
+    }
+   },
+   "PA": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 43% dos eventos e 23.8% dos alertas acertam; no estrito (0,5%): 37.4% e 7% dos eventos. 36697 linhas positivas.",
+     "taxa_teste": 2.747,
+     "taxa_com_historico": 18.528,
+     "taxa_sem_historico": 1.172,
+     "prec_estrito": 37.4,
+     "prec_amplo": 23.8,
+     "recall_amplo": 43.4,
+     "recall_persistencia": 43.4,
+     "linhas_positivas": 36697
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 45% dos eventos (persistência: 43%) e 24.9% dos alertas acertam; no estrito (0,5%): 43.6% de acerto e 8% dos eventos. Não supera a persistência. 36697 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 2.747,
+     "prec_estrito": 43.6,
+     "prec_amplo": 24.9,
+     "recall_amplo": 45.4,
+     "recall_persistencia": 43.4,
+     "linhas_positivas": 36697
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 45% dos eventos (persistência: 43%) e 25.0% dos alertas acertam; no estrito (0,5%): 42.7% de acerto e 8% dos eventos. Não supera a persistência. 36697 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 2.747,
+     "prec_estrito": 42.7,
+     "prec_amplo": 25.0,
+     "recall_amplo": 45.4,
+     "recall_persistencia": 43.4,
+     "linhas_positivas": 36697
+    }
+   },
+   "RO": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 42% dos eventos e 19.4% dos alertas acertam; no estrito (0,5%): 45.5% e 10% dos eventos. 5838 linhas positivas.",
+     "taxa_teste": 2.301,
+     "taxa_com_historico": 13.939,
+     "taxa_sem_historico": 1.081,
+     "prec_estrito": 45.5,
+     "prec_amplo": 19.4,
+     "recall_amplo": 42.1,
+     "recall_persistencia": 42.1,
+     "linhas_positivas": 5838
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 45% dos eventos (persistência: 42%) e 20.9% dos alertas acertam; no estrito (0,5%): 55.4% de acerto e 12% dos eventos. Não supera a persistência. 5838 linhas positivas. Modelo treinado neste estado.",
+     "taxa_teste": 2.301,
+     "prec_estrito": 55.4,
+     "prec_amplo": 20.9,
+     "recall_amplo": 45.4,
+     "recall_persistencia": 42.1,
+     "linhas_positivas": 5838
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 45% dos eventos (persistência: 42%) e 20.9% dos alertas acertam; no estrito (0,5%): 55.8% de acerto e 12% dos eventos. Não supera a persistência. 5838 linhas positivas. Modelo treinado neste estado.",
+     "taxa_teste": 2.301,
+     "prec_estrito": 55.8,
+     "prec_amplo": 20.9,
+     "recall_amplo": 45.3,
+     "recall_persistencia": 42.1,
+     "linhas_positivas": 5838
+    }
+   },
+   "RR": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 50% dos eventos e 21.6% dos alertas acertam; no estrito (0,5%): 34.0% e 8% dos eventos. 5227 linhas positivas.",
+     "taxa_teste": 2.164,
+     "taxa_com_historico": 18.121,
+     "taxa_sem_historico": 0.962,
+     "prec_estrito": 34.0,
+     "prec_amplo": 21.6,
+     "recall_amplo": 49.8,
+     "recall_persistencia": 49.8,
+     "linhas_positivas": 5227
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 51% dos eventos (persistência: 50%) e 22.2% dos alertas acertam; no estrito (0,5%): 40.4% de acerto e 9% dos eventos. Não supera a persistência. 5227 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 2.164,
+     "prec_estrito": 40.4,
+     "prec_amplo": 22.2,
+     "recall_amplo": 51.2,
+     "recall_persistencia": 49.8,
+     "linhas_positivas": 5227
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 51% dos eventos (persistência: 50%) e 22.0% dos alertas acertam; no estrito (0,5%): 39.6% de acerto e 9% dos eventos. Não supera a persistência. 5227 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 2.164,
+     "prec_estrito": 39.6,
+     "prec_amplo": 22.0,
+     "recall_amplo": 50.8,
+     "recall_persistencia": 49.8,
+     "linhas_positivas": 5227
+    }
+   },
+   "TO": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 27% dos eventos e 4.9% dos alertas acertam; no estrito (0,5%): 5.2% e 3% dos eventos. 247 linhas positivas.",
+     "taxa_teste": 0.92,
+     "taxa_com_historico": 7.329,
+     "taxa_sem_historico": 0.712,
+     "prec_estrito": 5.2,
+     "prec_amplo": 4.9,
+     "recall_amplo": 26.6,
+     "recall_persistencia": 26.6,
+     "linhas_positivas": 247
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 31% dos eventos (persistência: 27%) e 5.6% dos alertas acertam; no estrito (0,5%): 12.6% de acerto e 7% dos eventos. Não supera a persistência. 247 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 0.92,
+     "prec_estrito": 12.6,
+     "prec_amplo": 5.6,
+     "recall_amplo": 30.8,
+     "recall_persistencia": 26.6,
+     "linhas_positivas": 247
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 31% dos eventos (persistência: 27%) e 5.6% dos alertas acertam; no estrito (0,5%): 11.1% de acerto e 6% dos eventos. Não supera a persistência. 247 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino.",
+     "taxa_teste": 0.92,
+     "prec_estrito": 11.1,
+     "prec_amplo": 5.6,
+     "recall_amplo": 30.6,
+     "recall_persistencia": 26.6,
+     "linhas_positivas": 247
+    }
+   }
+  },
+  "garimpo": {
+   "AC": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA. Poucos eventos no teste (5 linhas positivas): sem avaliação confiável.",
+     "taxa_teste": 0.003,
+     "taxa_com_historico": 0.0,
+     "taxa_sem_historico": 0.003,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 5.0,
+     "recall_persistencia": 5.0,
+     "linhas_positivas": 5
+    },
+    "mlp": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (5 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.003,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 2.7,
+     "recall_persistencia": 5.0,
+     "linhas_positivas": 5
+    },
+    "lgbm": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (5 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.003,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 5.0,
+     "recall_persistencia": 5.0,
+     "linhas_positivas": 5
+    }
+   },
+   "AM": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 45% dos eventos e 0.2% dos alertas acertam; no estrito (0,5%): 2.0% e 42% dos eventos. 408 linhas positivas.",
+     "taxa_teste": 0.024,
+     "taxa_com_historico": 7.32,
+     "taxa_sem_historico": 0.014,
+     "prec_estrito": 2.0,
+     "prec_amplo": 0.2,
+     "recall_amplo": 44.7,
+     "recall_persistencia": 44.7,
+     "linhas_positivas": 408
+    },
+    "mlp": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 81% dos eventos (persistência: 45%) e 0.4% dos alertas acertam; no estrito (0,5%): 2.9% de acerto e 60% dos eventos. Supera a persistência. 408 linhas positivas. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.024,
+     "prec_estrito": 2.9,
+     "prec_amplo": 0.4,
+     "recall_amplo": 80.7,
+     "recall_persistencia": 44.7,
+     "linhas_positivas": 408
+    },
+    "lgbm": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 79% dos eventos (persistência: 45%) e 0.4% dos alertas acertam; no estrito (0,5%): 2.9% de acerto e 60% dos eventos. Supera a persistência. 408 linhas positivas. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.024,
+     "prec_estrito": 2.9,
+     "prec_amplo": 0.4,
+     "recall_amplo": 79.5,
+     "recall_persistencia": 44.7,
+     "linhas_positivas": 408
+    }
+   },
+   "AP": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 60% dos eventos e 2.0% dos alertas acertam; no estrito (0,5%): 19.3% e 58% dos eventos. 254 linhas positivas.",
+     "taxa_teste": 0.165,
+     "taxa_com_historico": 21.387,
+     "taxa_sem_historico": 0.069,
+     "prec_estrito": 19.3,
+     "prec_amplo": 2.0,
+     "recall_amplo": 60.2,
+     "recall_persistencia": 60.2,
+     "linhas_positivas": 254
+    },
+    "mlp": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 94% dos eventos (persistência: 60%) e 3.1% dos alertas acertam; no estrito (0,5%): 21.3% de acerto e 63% dos eventos. Supera a persistência. 254 linhas positivas. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.165,
+     "prec_estrito": 21.3,
+     "prec_amplo": 3.1,
+     "recall_amplo": 94.5,
+     "recall_persistencia": 60.2,
+     "linhas_positivas": 254
+    },
+    "lgbm": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 95% dos eventos (persistência: 60%) e 3.1% dos alertas acertam; no estrito (0,5%): 21.6% de acerto e 64% dos eventos. Supera a persistência. 254 linhas positivas. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.165,
+     "prec_estrito": 21.6,
+     "prec_amplo": 3.1,
+     "recall_amplo": 94.6,
+     "recall_persistencia": 60.2,
+     "linhas_positivas": 254
+    }
+   },
+   "MA": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA. Poucos eventos no teste (7 linhas positivas): sem avaliação confiável.",
+     "taxa_teste": 0.006,
+     "taxa_com_historico": 0.0,
+     "taxa_sem_historico": 0.006,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 5.0,
+     "recall_persistencia": 5.0,
+     "linhas_positivas": 7
+    },
+    "mlp": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (7 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.006,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 42.0,
+     "recall_persistencia": 5.0,
+     "linhas_positivas": 7
+    },
+    "lgbm": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (7 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.006,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 4.6,
+     "recall_persistencia": 5.0,
+     "linhas_positivas": 7
+    }
+   },
+   "MT": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 59% dos eventos e 0.9% dos alertas acertam; no estrito (0,5%): 8.6% e 57% dos eventos. 415 linhas positivas.",
+     "taxa_teste": 0.075,
+     "taxa_com_historico": 20.051,
+     "taxa_sem_historico": 0.032,
+     "prec_estrito": 8.6,
+     "prec_amplo": 0.9,
+     "recall_amplo": 59.2,
+     "recall_persistencia": 59.2,
+     "linhas_positivas": 415
+    },
+    "mlp": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 81% dos eventos (persistência: 59%) e 1.2% dos alertas acertam; no estrito (0,5%): 10.1% de acerto e 67% dos eventos. Supera a persistência. 415 linhas positivas. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.075,
+     "prec_estrito": 10.1,
+     "prec_amplo": 1.2,
+     "recall_amplo": 81.2,
+     "recall_persistencia": 59.2,
+     "linhas_positivas": 415
+    },
+    "lgbm": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 82% dos eventos (persistência: 59%) e 1.2% dos alertas acertam; no estrito (0,5%): 9.9% de acerto e 66% dos eventos. Supera a persistência. 415 linhas positivas. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.075,
+     "prec_estrito": 9.9,
+     "prec_amplo": 1.2,
+     "recall_amplo": 81.7,
+     "recall_persistencia": 59.2,
+     "linhas_positivas": 415
+    }
+   },
+   "PA": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 42% dos eventos e 1.1% dos alertas acertam; no estrito (0,5%): 8.8% e 32% dos eventos. 1797 linhas positivas.",
+     "taxa_teste": 0.135,
+     "taxa_com_historico": 7.59,
+     "taxa_sem_historico": 0.083,
+     "prec_estrito": 8.8,
+     "prec_amplo": 1.1,
+     "recall_amplo": 41.5,
+     "recall_persistencia": 41.5,
+     "linhas_positivas": 1797
+    },
+    "mlp": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 82% dos eventos (persistência: 42%) e 2.2% dos alertas acertam; no estrito (0,5%): 8.6% de acerto e 32% dos eventos. Supera a persistência. 1797 linhas positivas. Modelo treinado neste estado.",
+     "taxa_teste": 0.135,
+     "prec_estrito": 8.6,
+     "prec_amplo": 2.2,
+     "recall_amplo": 81.7,
+     "recall_persistencia": 41.5,
+     "linhas_positivas": 1797
+    },
+    "lgbm": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 81% dos eventos (persistência: 42%) e 2.2% dos alertas acertam; no estrito (0,5%): 8.0% de acerto e 30% dos eventos. Supera a persistência. 1797 linhas positivas. Modelo treinado neste estado.",
+     "taxa_teste": 0.135,
+     "prec_estrito": 8.0,
+     "prec_amplo": 2.2,
+     "recall_amplo": 80.7,
+     "recall_persistencia": 41.5,
+     "linhas_positivas": 1797
+    }
+   },
+   "RO": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA. Poucos eventos no teste (71 linhas positivas): sem avaliação confiável.",
+     "taxa_teste": 0.028,
+     "taxa_com_historico": 4.0,
+     "taxa_sem_historico": 0.025,
+     "prec_estrito": 0.7,
+     "prec_amplo": 0.1,
+     "recall_amplo": 15.6,
+     "recall_persistencia": 15.6,
+     "linhas_positivas": 71
+    },
+    "mlp": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (71 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.028,
+     "prec_estrito": 2.2,
+     "prec_amplo": 0.3,
+     "recall_amplo": 53.3,
+     "recall_persistencia": 15.6,
+     "linhas_positivas": 71
+    },
+    "lgbm": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (71 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.028,
+     "prec_estrito": 1.9,
+     "prec_amplo": 0.3,
+     "recall_amplo": 54.1,
+     "recall_persistencia": 15.6,
+     "linhas_positivas": 71
+    }
+   },
+   "RR": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA. Poucos eventos no teste (9 linhas positivas): sem avaliação confiável.",
+     "taxa_teste": 0.004,
+     "taxa_com_historico": 0.0,
+     "taxa_sem_historico": 0.004,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 4.9,
+     "recall_persistencia": 4.9,
+     "linhas_positivas": 9
+    },
+    "mlp": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (9 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.004,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 1.0,
+     "recall_persistencia": 4.9,
+     "linhas_positivas": 9
+    },
+    "lgbm": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (9 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.004,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 3.3,
+     "recall_persistencia": 4.9,
+     "linhas_positivas": 9
+    }
+   },
+   "TO": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA. Poucos eventos no teste (0 linhas positivas): sem avaliação confiável.",
+     "taxa_teste": 0.0,
+     "taxa_com_historico": 0.0,
+     "taxa_sem_historico": 0.0,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 0.0,
+     "recall_persistencia": 0.0,
+     "linhas_positivas": 0
+    },
+    "mlp": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (0 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.0,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 0.0,
+     "recall_persistencia": 0.0,
+     "linhas_positivas": 0
+    },
+    "lgbm": {
+     "rotulo": "sem_avaliacao",
+     "texto": "Poucos eventos no teste (0 linhas positivas): sem avaliação confiável. Modelo treinado em PA e aplicado aqui sem retreino.",
+     "taxa_teste": 0.0,
+     "prec_estrito": 0.0,
+     "prec_amplo": 0.0,
+     "recall_amplo": 0.0,
+     "recall_persistencia": 0.0,
+     "linhas_positivas": 0
+    }
+   }
+  },
+  "queimadas": {
+   "AC": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 19% dos eventos e 2.7% dos alertas acertam; no estrito (0,5%): 9.5% e 7% dos eventos. 1225 linhas positivas.",
+     "taxa_teste": 0.692,
+     "taxa_com_historico": 4.816,
+     "taxa_sem_historico": 0.592,
+     "prec_estrito": 9.5,
+     "prec_amplo": 2.7,
+     "recall_amplo": 19.2,
+     "recall_persistencia": 19.2,
+     "linhas_positivas": 1225
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 29% dos eventos (persistência: 19%) e 4.0% dos alertas acertam; no estrito (0,5%): 7.9% de acerto e 6% dos eventos. Não supera a persistência. 1225 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 0.692,
+     "prec_estrito": 7.9,
+     "prec_amplo": 4.0,
+     "recall_amplo": 29.0,
+     "recall_persistencia": 19.2,
+     "linhas_positivas": 1225
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 28% dos eventos (persistência: 19%) e 3.8% dos alertas acertam; no estrito (0,5%): 9.7% de acerto e 7% dos eventos. Não supera a persistência. 1225 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 0.692,
+     "prec_estrito": 9.7,
+     "prec_amplo": 3.8,
+     "recall_amplo": 27.6,
+     "recall_persistencia": 19.2,
+     "linhas_positivas": 1225
+    }
+   },
+   "AM": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 39% dos eventos e 7.5% dos alertas acertam; no estrito (0,5%): 19.7% e 10% dos eventos. 16221 linhas positivas.",
+     "taxa_teste": 0.964,
+     "taxa_com_historico": 13.273,
+     "taxa_sem_historico": 0.62,
+     "prec_estrito": 19.7,
+     "prec_amplo": 7.5,
+     "recall_amplo": 39.1,
+     "recall_persistencia": 39.1,
+     "linhas_positivas": 16221
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 46% dos eventos (persistência: 39%) e 8.8% dos alertas acertam; no estrito (0,5%): 16.9% de acerto e 9% dos eventos. Não supera a persistência. 16221 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 0.964,
+     "prec_estrito": 16.9,
+     "prec_amplo": 8.8,
+     "recall_amplo": 45.6,
+     "recall_persistencia": 39.1,
+     "linhas_positivas": 16221
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 46% dos eventos (persistência: 39%) e 8.9% dos alertas acertam; no estrito (0,5%): 17.5% de acerto e 9% dos eventos. Não supera a persistência. 16221 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 0.964,
+     "prec_estrito": 17.5,
+     "prec_amplo": 8.9,
+     "recall_amplo": 46.4,
+     "recall_persistencia": 39.1,
+     "linhas_positivas": 16221
+    }
+   },
+   "AP": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 51% dos eventos e 4.9% dos alertas acertam; no estrito (0,5%): 21.2% e 22% dos eventos. 737 linhas positivas.",
+     "taxa_teste": 0.48,
+     "taxa_com_historico": 14.224,
+     "taxa_sem_historico": 0.246,
+     "prec_estrito": 21.2,
+     "prec_amplo": 4.9,
+     "recall_amplo": 51.0,
+     "recall_persistencia": 51.0,
+     "linhas_positivas": 737
+    },
+    "mlp": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 62% dos eventos (persistência: 51%) e 5.9% dos alertas acertam; no estrito (0,5%): 15.7% de acerto e 16% dos eventos. Supera a persistência. 737 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 0.48,
+     "prec_estrito": 15.7,
+     "prec_amplo": 5.9,
+     "recall_amplo": 61.7,
+     "recall_persistencia": 51.0,
+     "linhas_positivas": 737
+    },
+    "lgbm": {
+     "rotulo": "supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 63% dos eventos (persistência: 51%) e 6.1% dos alertas acertam; no estrito (0,5%): 16.7% de acerto e 17% dos eventos. Supera a persistência. 737 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 0.48,
+     "prec_estrito": 16.7,
+     "prec_amplo": 6.1,
+     "recall_amplo": 63.2,
+     "recall_persistencia": 51.0,
+     "linhas_positivas": 737
+    }
+   },
+   "MA": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 43% dos eventos e 19.8% dos alertas acertam; no estrito (0,5%): 32.8% e 7% dos eventos. 2763 linhas positivas.",
+     "taxa_teste": 2.281,
+     "taxa_com_historico": 18.261,
+     "taxa_sem_historico": 1.286,
+     "prec_estrito": 32.8,
+     "prec_amplo": 19.8,
+     "recall_amplo": 43.4,
+     "recall_persistencia": 43.4,
+     "linhas_positivas": 2763
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 39% dos eventos (persistência: 43%) e 17.6% dos alertas acertam; no estrito (0,5%): 27.6% de acerto e 6% dos eventos. Não supera a persistência. 2763 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 2.281,
+     "prec_estrito": 27.6,
+     "prec_amplo": 17.6,
+     "recall_amplo": 38.6,
+     "recall_persistencia": 43.4,
+     "linhas_positivas": 2763
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 41% dos eventos (persistência: 43%) e 18.7% dos alertas acertam; no estrito (0,5%): 29.1% de acerto e 6% dos eventos. Não supera a persistência. 2763 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 2.281,
+     "prec_estrito": 29.1,
+     "prec_amplo": 18.7,
+     "recall_amplo": 40.8,
+     "recall_persistencia": 43.4,
+     "linhas_positivas": 2763
+    }
+   },
+   "MT": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 22% dos eventos e 18.0% dos alertas acertam; no estrito (0,5%): 14.6% e 2% dos eventos. 22228 linhas positivas.",
+     "taxa_teste": 4.023,
+     "taxa_com_historico": 14.084,
+     "taxa_sem_historico": 3.022,
+     "prec_estrito": 14.6,
+     "prec_amplo": 18.0,
+     "recall_amplo": 22.4,
+     "recall_persistencia": 22.4,
+     "linhas_positivas": 22228
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 23% dos eventos (persistência: 22%) e 18.2% dos alertas acertam; no estrito (0,5%): 24.0% de acerto e 3% dos eventos. Não supera a persistência. 22228 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 4.023,
+     "prec_estrito": 24.0,
+     "prec_amplo": 18.2,
+     "recall_amplo": 22.6,
+     "recall_persistencia": 22.4,
+     "linhas_positivas": 22228
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 22% dos eventos (persistência: 22%) e 17.4% dos alertas acertam; no estrito (0,5%): 23.4% de acerto e 3% dos eventos. Não supera a persistência. 22228 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 4.023,
+     "prec_estrito": 23.4,
+     "prec_amplo": 17.4,
+     "recall_amplo": 21.6,
+     "recall_persistencia": 22.4,
+     "linhas_positivas": 22228
+    }
+   },
+   "PA": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 28% dos eventos e 19.7% dos alertas acertam; no estrito (0,5%): 20.8% e 3% dos eventos. 46806 linhas positivas.",
+     "taxa_teste": 3.503,
+     "taxa_com_historico": 16.786,
+     "taxa_sem_historico": 2.291,
+     "prec_estrito": 20.8,
+     "prec_amplo": 19.7,
+     "recall_amplo": 28.2,
+     "recall_persistencia": 28.2,
+     "linhas_positivas": 46806
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 28% dos eventos (persistência: 28%) e 19.6% dos alertas acertam; no estrito (0,5%): 27.3% de acerto e 4% dos eventos. Não supera a persistência. 46806 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 3.503,
+     "prec_estrito": 27.3,
+     "prec_amplo": 19.6,
+     "recall_amplo": 28.0,
+     "recall_persistencia": 28.2,
+     "linhas_positivas": 46806
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 28% dos eventos (persistência: 28%) e 19.9% dos alertas acertam; no estrito (0,5%): 27.5% de acerto e 4% dos eventos. Não supera a persistência. 46806 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 3.503,
+     "prec_estrito": 27.5,
+     "prec_amplo": 19.9,
+     "recall_amplo": 28.5,
+     "recall_persistencia": 28.2,
+     "linhas_positivas": 46806
+    }
+   },
+   "RO": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 28% dos eventos e 21.4% dos alertas acertam; no estrito (0,5%): 22.9% e 3% dos eventos. 9553 linhas positivas.",
+     "taxa_teste": 3.765,
+     "taxa_com_historico": 16.645,
+     "taxa_sem_historico": 2.546,
+     "prec_estrito": 22.9,
+     "prec_amplo": 21.4,
+     "recall_amplo": 28.4,
+     "recall_persistencia": 28.4,
+     "linhas_positivas": 9553
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 27% dos eventos (persistência: 28%) e 20.1% dos alertas acertam; no estrito (0,5%): 28.3% de acerto e 4% dos eventos. Não supera a persistência. 9553 linhas positivas. Modelo treinado neste estado. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 3.765,
+     "prec_estrito": 28.3,
+     "prec_amplo": 20.1,
+     "recall_amplo": 26.7,
+     "recall_persistencia": 28.4,
+     "linhas_positivas": 9553
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 27% dos eventos (persistência: 28%) e 20.3% dos alertas acertam; no estrito (0,5%): 27.5% de acerto e 4% dos eventos. Não supera a persistência. 9553 linhas positivas. Modelo treinado neste estado. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 3.765,
+     "prec_estrito": 27.5,
+     "prec_amplo": 20.3,
+     "recall_amplo": 27.0,
+     "recall_persistencia": 28.4,
+     "linhas_positivas": 9553
+    }
+   },
+   "RR": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 34% dos eventos e 9.9% dos alertas acertam; no estrito (0,5%): 9.9% e 3% dos eventos. 3531 linhas positivas.",
+     "taxa_teste": 1.462,
+     "taxa_com_historico": 11.85,
+     "taxa_sem_historico": 0.832,
+     "prec_estrito": 9.9,
+     "prec_amplo": 9.9,
+     "recall_amplo": 33.9,
+     "recall_persistencia": 33.9,
+     "linhas_positivas": 3531
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 33% dos eventos (persistência: 34%) e 9.5% dos alertas acertam; no estrito (0,5%): 12.2% de acerto e 4% dos eventos. Não supera a persistência. 3531 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 1.462,
+     "prec_estrito": 12.2,
+     "prec_amplo": 9.5,
+     "recall_amplo": 32.6,
+     "recall_persistencia": 33.9,
+     "linhas_positivas": 3531
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 38% dos eventos (persistência: 34%) e 11.1% dos alertas acertam; no estrito (0,5%): 15.5% de acerto e 5% dos eventos. Não supera a persistência. 3531 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 1.462,
+     "prec_estrito": 15.5,
+     "prec_amplo": 11.1,
+     "recall_amplo": 38.0,
+     "recall_persistencia": 33.9,
+     "linhas_positivas": 3531
+    }
+   },
+   "TO": {
+    "pers": {
+     "rotulo": "referencia",
+     "texto": "Referência sem IA: marca as células com alerta nos últimos 12 meses. No teste (2024-01 a 2026-03) neste estado, o alerta amplo (5%) pega 15% dos eventos e 7.9% dos alertas acertam; no estrito (0,5%): 9.6% e 2% dos eventos. 737 linhas positivas.",
+     "taxa_teste": 2.746,
+     "taxa_com_historico": 7.504,
+     "taxa_sem_historico": 2.479,
+     "prec_estrito": 9.6,
+     "prec_amplo": 7.9,
+     "recall_amplo": 14.5,
+     "recall_persistencia": 14.5,
+     "linhas_positivas": 737
+    },
+    "mlp": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 12% dos eventos (persistência: 15%) e 6.4% dos alertas acertam; no estrito (0,5%): 11.9% de acerto e 2% dos eventos. Não supera a persistência. 737 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 2.746,
+     "prec_estrito": 11.9,
+     "prec_amplo": 6.4,
+     "recall_amplo": 11.8,
+     "recall_persistencia": 14.5,
+     "linhas_positivas": 737
+    },
+    "lgbm": {
+     "rotulo": "nao_supera",
+     "texto": "Teste 2024-01 a 2026-03 neste estado, ranking dentro de cada mês: no alerta amplo (5%) o modelo pega 14% dos eventos (persistência: 15%) e 7.8% dos alertas acertam; no estrito (0,5%): 12.0% de acerto e 2% dos eventos. Não supera a persistência. 737 linhas positivas. Modelo treinado em RO e aplicado aqui sem retreino. Atenção: em RO este modelo não atendeu os critérios de aceite; use como indício.",
+     "taxa_teste": 2.746,
+     "prec_estrito": 12.0,
+     "prec_amplo": 7.8,
+     "recall_amplo": 14.2,
+     "recall_persistencia": 14.5,
+     "linhas_positivas": 737
+    }
+   }
+  }
+ }
+}
