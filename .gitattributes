@@ -1,0 +1,4 @@
+# o LightGBM guarda posicoes em bytes: nao converter quebras de linha
+modelos/**/model.txt -text
+*.pt binary
+*.npz binary

@@ -35,11 +35,6 @@ dados/wf_cache/
 .vscode/
 dados/amazonia/
 
-# artefatos de modelo (pesos, scaler) e previsoes geradas: regerar com
-# salvar_modelo_mlp.py / salvar_modelos_extra.py, salvar_lightgbm.py e risco_amazonia.py
-modelos/**/*.pt
-modelos/**/*.npz
-modelos/**/model.txt
+# copia legivel dos pesos: nenhum script le (os modelos treinados e previsoes/ sao versionados)
 modelos/**/pesos_legiveis.json
-previsoes/
 *.bak-*
