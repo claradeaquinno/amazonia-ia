@@ -1,0 +1,43 @@
+{
+  "evento": "desmatamento_ro",
+  "features": [
+    "area_1m",
+    "area_3m",
+    "area_6m",
+    "area_12m",
+    "meses_com_alerta_12m",
+    "meses_desde_ultimo",
+    "mes_sen",
+    "mes_cos",
+    "viz1_area_6m",
+    "viz1_area_12m",
+    "viz1_celulas_ativas_12m",
+    "viz2_area_12m",
+    "n_vizinhos"
+  ],
+  "melhor_iteracao": 145,
+  "parametros": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 0.8,
+    "importance_type": "split",
+    "learning_rate": 0.05,
+    "max_depth": -1,
+    "min_child_samples": 100,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 1000,
+    "n_jobs": -1,
+    "num_leaves": 31,
+    "objective": null,
+    "random_state": 0,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 0.8,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 1,
+    "metric": "average_precision",
+    "verbose": -1
+  },
+  "treino": "mes_ref ate 2021-12 (particao 'treino')"
+}
