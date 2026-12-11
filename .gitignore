@@ -38,3 +38,8 @@ dados/amazonia/
 # copia legivel dos pesos: nenhum script le (os modelos treinados e previsoes/ sao versionados)
 modelos/**/pesos_legiveis.json
 *.bak-*
+
+# imagens geradas pelo app (capturas de satelite e analises): o app recria as pastas
+static/capturas/
+static/resultados/
+templates/static/resultados/
